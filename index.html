@@ -129,6 +129,14 @@ section{padding:90px 0}
 .soc b{font-size:15px;color:#fff}
 .soc small{color:var(--muted);font-size:12px;word-break:break-all}
 footer{border-top:2px solid var(--bg2);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
+.likes{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.like{display:inline-flex;align-items:center;gap:6px;background:transparent;border:2px solid var(--bg2);color:var(--lav);padding:5px 10px;font-family:'Press Start 2P';font-size:9px;cursor:pointer;transition:.2s}
+.like:hover{border-color:var(--pink);color:var(--pink)}
+.like.on{border-color:var(--pink);background:var(--pink);color:var(--bg)}
+.like.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.views{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:'Press Start 2P';font-size:9px;color:var(--muted);border:2px solid var(--bg2);padding:8px 12px;background:rgba(35,20,69,.6)}
+.views b{color:var(--cyan);font-weight:400}
 /* reveal */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .rv.show{opacity:1;transform:none}
@@ -178,13 +186,30 @@ website:'<path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm7.900 7h-3.300a18 18 
 };
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ext=u=>/^(https?:)?\/\//.test(u)?' target="_blank" rel="noopener"':'';
+
+const CNT='https://abacus.jasoncameron.dev',NS='noryaser034-portfolio';
+const slug=t=>('like-'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).slice(0,60)||'like-x';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function likeBtn(t){const k=slug(t);return `<button class="like${ls.get(k)?' on':''}" data-k="${k}" aria-label="Like ${esc(t)}"><span class="h">${ls.get(k)?'♥':'♡'}</span><span class="n">0</span></button>`}
+async function cnt(path){try{const r=await fetch(CNT+path);if(!r.ok)return 0;return (await r.json()).value||0}catch(e){return null}}
+async function counters(){
+  let seen=null;try{seen=sessionStorage.getItem('ny_seen')}catch(e){}
+  const v=await cnt((seen?'/get/':'/hit/')+NS+'/views');try{sessionStorage.setItem('ny_seen','1')}catch(e){}
+  const vc=document.getElementById('vc');if(vc)vc.textContent=v==null?'—':Number(v).toLocaleString('en');
+  document.querySelectorAll('.like').forEach(async b=>{const n=await cnt('/get/'+NS+'/'+b.dataset.k);b.querySelector('.n').textContent=n||0});
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('.like');if(!b)return;e.preventDefault();e.stopPropagation();
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const k=b.dataset.k;if(ls.get(k))return;
+  ls.set(k,'1');b.classList.add('on');b.querySelector('.h').textContent='♥';const n=b.querySelector('.n');n.textContent=(+n.textContent||0)+1;
+  const v=await cnt('/hit/'+NS+'/'+k);if(v)n.textContent=v;
+  document.querySelectorAll('.like[data-k="'+k+'"]').forEach(x=>{if(x!==b){x.classList.add('on');x.querySelector('.h').textContent='♥';x.querySelector('.n').textContent=n.textContent}})},true);
 function render(d){
 const p=d.profile,a=d.about,f=d.featured;
 let h=`<header class="wrap hero" id="top"><div>
 ${p.openToWork?`<div class="tag px"><i></i>${esc(p.openToWorkText)}</div>`:''}
 <h1>Hi, I'm<br><span class="p">${esc(p.firstName)}</span> ${esc(p.lastName)}</h1>
 <div class="typed" id="typed"></div><p class="lead">${p.lead}</p>
-<div class="cta"><a class="btn" href="#work">▶ VIEW MY WORK</a><a class="btn ghost" href="#contact">✉ HIRE ME</a></div></div>
+<div class="cta"><a class="btn" href="#work">▶ VIEW MY WORK</a><a class="btn ghost" href="#contact">✉ HIRE ME</a></div><div class="views">👁 <b id="vc">…</b> PROFILE VIEWS</div></div>
 <div class="avatar"><div class="bubble">${esc(p.bubble)}</div><div class="frame"><img src="${esc(p.avatar)}" alt="${esc(p.firstName)} ${esc(p.lastName)}"></div>
 <div class="chip c1">${esc(p.chip1)}</div><div class="chip c2">${esc(p.chip2)}</div></div></header>
 <div class="wrap stats">${d.stats.map(s=>`<div class="card stat rv"><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join('')}</div>
@@ -198,10 +223,10 @@ if(f.show)h+=`<h2 class="h2 rv">// FEATURED <span>PROJECT</span></h2><p class="s
 <div class="feat rv"><div><div class="label">${esc(f.label)}</div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>
 <ul>${f.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <div class="cta">${f.buttons.map((b,i)=>`<a class="btn${i?' ghost':''}" href="${esc(b.url)}"${ext(b.url)}>${esc(b.text)}</a>`).join('')}</div>
-<div class="tags">${f.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><img src="${esc(f.image)}" alt="${esc(f.title)}"></div>`;
+<div class="tags">${f.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div style="margin-top:16px">${likeBtn(f.title)}</div></div><img src="${esc(f.image)}" alt="${esc(f.title)}"></div>`;
 h+=`<h2 class="h2 rv" style="margin-top:${f.show?90:0}px">// MORE <span>WORK</span></h2><p class="sub rv">UI/UX case studies and Flutter builds.</p>
 <div class="filters rv" id="filters"><button class="on" data-f="all">ALL</button><button data-f="ux">UI/UX</button><button data-f="dev">FLUTTER</button></div>
-<div class="work" id="grid">${d.projects.map(w=>`<a class="card w rv" data-k="${w.category==='both'?'ux dev':esc(w.category)}" href="${esc(w.url)}"${ext(w.url)}><div class="thumb"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}"></div><div class="body"><div class="kind">${esc(w.kind)}</div><h4>${esc(w.title)}</h4><p>${esc(w.text)}</p><span class="go">${esc(w.linkText)}</span></div></a>`).join('')}</div></div></section>
+<div class="work" id="grid">${d.projects.map(w=>`<a class="card w rv" data-k="${w.category==='both'?'ux dev':esc(w.category)}" href="${esc(w.url)}"${ext(w.url)}><div class="thumb"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}"></div><div class="body"><div class="kind">${esc(w.kind)}</div><h4>${esc(w.title)}</h4><p>${esc(w.text)}</p><div class="likes"><span class="go" style="margin:0">${esc(w.linkText)}</span>${likeBtn(w.title)}</div></div></a>`).join('')}</div></div></section>
 <section id="experience"><div class="wrap"><h2 class="h2 rv">// EXPERIENCE <span>LOG</span></h2><p class="sub rv">Where I've designed and built things.</p>
 <div class="tl">${d.experience.map(e=>`<div class="ti rv"><div class="card"><div class="when">${esc(e.when)}</div><h4>${esc(e.title)}</h4><div class="at">${esc(e.at)}</div><p>${esc(e.text)}</p></div></div>`).join('')}</div></div></section>
 <section id="skills"><div class="wrap"><h2 class="h2 rv">// SKILL <span>TREE</span></h2><p class="sub rv">The tools I use every day.</p>
@@ -214,6 +239,7 @@ document.getElementById('app').innerHTML=h;
 document.getElementById('fname').textContent=(p.firstName+' '+p.lastName).toUpperCase();
 document.title=`${p.firstName} ${p.lastName} · UI/UX Designer & Flutter Developer`;
 start(p.roles);
+counters();
 }
 function start(L){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
