@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم · Portfolio Admin</title>
+<link rel="icon" href="avatar.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1033;--bg2:#2a1650;--card:#231445;--pink:#ff8fd1;--purple:#b68cff;--cyan:#7fe7ff;--lav:#e9dcff;--muted:#a998cf;--ok:#5dff9b;--bad:#ff6b8a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--lav);font-family:'Cairo',system-ui,sans-serif;min-height:100vh}
+.px{font-family:'Press Start 2P',monospace}
+button{font-family:inherit;cursor:pointer}
+.btn{padding:10px 16px;border:2px solid var(--pink);background:var(--pink);color:var(--bg);font-weight:700;box-shadow:3px 3px 0 var(--purple);font-size:14px}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:transparent;color:var(--lav);border-color:var(--purple);box-shadow:3px 3px 0 var(--bg2)}
+.btn.sm{padding:5px 10px;font-size:12px;box-shadow:2px 2px 0 var(--bg2)}
+.btn.danger{border-color:var(--bad);background:transparent;color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:wait}
+input,textarea,select{width:100%;background:var(--bg);color:var(--lav);border:2px solid var(--bg2);padding:9px 11px;font-family:inherit;font-size:14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--purple)}
+textarea{min-height:80px;resize:vertical;line-height:1.6}
+label.k{display:block;font-size:13px;color:var(--cyan);margin:12px 0 5px;font-weight:600}
+/* login */
+#login{max-width:460px;margin:9vh auto;padding:30px;background:var(--card);border:2px solid var(--pink);box-shadow:8px 8px 0 var(--purple)}
+#login h1{font-size:14px;color:var(--pink);margin-bottom:18px;line-height:1.8}
+#login p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:14px}
+#login a{color:var(--cyan)}
+#login ol{font-size:13px;color:var(--muted);line-height:1.9;padding-right:20px;margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center}
+/* app */
+#app{display:none}
+header{position:sticky;top:0;z-index:10;background:rgba(26,16,51,.95);border-bottom:2px solid var(--bg2);padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header .px{font-size:11px;color:var(--pink);margin-left:auto}
+#status{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px 1fr;max-width:1200px;margin:0 auto}
+aside{padding:18px;border-left:2px solid var(--bg2);min-height:calc(100vh - 60px)}
+aside button{display:block;width:100%;text-align:right;padding:11px 14px;margin-bottom:6px;background:transparent;border:2px solid transparent;color:var(--lav);font-size:15px}
+aside button.on{border-color:var(--pink);color:var(--pink);background:var(--card)}
+main{padding:22px 26px 80px}
+main h2{font-size:22px;margin-bottom:4px}
+main .hint{color:var(--muted);font-size:13px;margin-bottom:16px}
+.box{background:var(--card);border:2px solid var(--bg2);padding:14px 16px;margin-bottom:12px}
+.box .bar{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.box .bar b{flex:1;color:#fff;font-size:15px;user-select:none}
+.arr{border-right:3px solid var(--purple);padding-right:12px;margin-top:6px}
+.img{display:flex;gap:10px;align-items:center}
+.img img{width:64px;height:48px;object-fit:cover;border:2px solid var(--bg2);background:var(--bg2)}
+.add{margin-top:6px}
+.toast{position:fixed;bottom:20px;left:20px;padding:14px 18px;background:var(--card);border:2px solid var(--ok);color:var(--ok);font-weight:700;display:none;z-index:99;box-shadow:4px 4px 0 var(--bg2);max-width:90vw}
+.toast.err{border-color:var(--bad);color:var(--bad)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{min-height:0;border:none;border-bottom:2px solid var(--bg2);display:flex;overflow-x:auto;gap:6px}aside button{white-space:nowrap;width:auto}main{padding:16px}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1 class="px">&lt;NY/&gt; ADMIN</h1>
+  <p>أهلاً نورهان 👋 علشان تعدّلي موقعك محتاجة "مفتاح دخول" من GitHub (بتعمليه مرة واحدة بس).</p>
+  <ol>
+    <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء المفتاح</a></li>
+    <li>Token name: <b>portfolio-admin</b> · Expiration: اختاري مدة طويلة</li>
+    <li>Repository access: <b>Only select repositories</b> ← <b>noryaser034.github.io</b></li>
+    <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b></li>
+    <li>اضغطي Generate token وانسخيه وحطيه هنا</li>
+  </ol>
+  <input id="tok" type="password" placeholder="github_pat_..." dir="ltr" autocomplete="off">
+  <div class="row" style="margin:12px 0 18px"><input id="rem" type="checkbox" checked style="width:auto"><label for="rem" style="font-size:13px;color:var(--muted)">افتكرني على الجهاز ده</label></div>
+  <button class="btn" id="go" style="width:100%">دخول ▶</button>
+  <p id="lerr" style="color:var(--bad);margin-top:12px"></p>
+</div>
+
+<div id="app">
+  <header>
+    <button class="btn" id="save">💾 حفظ ونشر</button>
+    <a class="btn ghost" href="./" target="_blank" rel="noopener" style="text-decoration:none">👁 شوفي الموقع</a>
+    <span id="status"></span>
+    <span class="px">&lt;NY/&gt; ADMIN</span>
+    <button class="btn ghost sm" id="out">خروج</button>
+  </header>
+  <div class="layout">
+    <aside id="tabs"></aside>
+    <main id="panel"></main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const OWNER='noryaser034',REPO='noryaser034.github.io',FILE='content.json',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const SECTIONS={profile:['👤 البيانات الأساسية','اسمك والجملة اللي تحت الاسم والصورة والإيميل'],stats:['🔢 الأرقام','المربعات اللي فيها أرقام تحت الهيدر'],about:['💜 عني','الكلام اللي عنك والمعلومات السريعة'],services:['🛠 الخدمات','الحاجات اللي بتقدميها'],featured:['⭐ المشروع المميز','المشروع الكبير (ROSIVA)'],projects:['🗂 المشاريع','كل مشاريعك اللي في المعرض. تقدري تضيفي أو تمسحي أو ترتبي'],experience:['💼 الخبرات','الخبرات والتعليم بالترتيب'],skills:['📊 المهارات','المهارات ونسبة كل واحدة (من 0 لـ 100)'],contact:['✉ التواصل','الكلام اللي في آخر الموقع'],socials:['🔗 اللينكات','حساباتك على السوشيال ميديا والمنصات']};
+const LABELS={firstName:'الاسم الأول',lastName:'اسم العائلة',openToWork:'إظهار علامة "متاحة للشغل"',openToWorkText:'نص علامة متاحة للشغل',roles:'الجمل اللي بتتكتب لوحدها',lead:'الجملة التعريفية (تقدري تستخدمي <b>كلمة</b> للتعريض)',avatar:'الصورة الشخصية',bubble:'الكلام اللي فوق الصورة',chip1:'الكلمة الأولى جنب الصورة',chip2:'الكلمة التانية جنب الصورة',email:'الإيميل',value:'الرقم',label:'الوصف',subtitle:'العنوان الفرعي',paragraphs:'الفقرات',facts:'المعلومات السريعة',icon:'الأيقونة',title:'العنوان',text:'الوصف',show:'إظهار القسم',points:'النقاط',buttons:'الزراير',url:'اللينك',tags:'التاجز',image:'الصورة',kind:'النوع (الكلمة الصغيرة فوق العنوان)',category:'التصنيف',linkText:'نص اللينك',when:'التاريخ',at:'المكان / الشركة',group:'اسم المجموعة',items:'المهارات',name:'الاسم',level:'النسبة %',handle:'اسم الحساب'};
+const SOCIAL_ICONS=['linkedin','behance','github','facebook','instagram','whatsapp','x','dribbble','upwork','mostaql','wellfound','wuzzuf','email','website'];
+const LONG=new Set(['lead','text','paragraphs']);
+let OPEN=null,TOKEN='',SHA='',DATA=null,TAB='profile',DIRTY=false;
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function toast(m,err){const t=$('toast');t.textContent=m;t.className='toast'+(err?' err':'');t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4500)}
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function gh(path,opt={}){const r=await fetch(API+path+(opt.method?'':'?ref=main&t='+Date.now()),{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error((r.status===401?'المفتاح غلط أو انتهى':r.status===403||r.status===404?'المفتاح مالوش صلاحية على الموقع':'خطأ')+' ('+r.status+') '+(e.message||''))}return r.json()}
+async function load(){const j=await gh(FILE);SHA=j.sha;DATA=JSON.parse(b64d(j.content));}
+async function login(){$('lerr').textContent='';$('go').disabled=true;TOKEN=$('tok').value.trim()||TOKEN;try{await load();if($('rem').checked)store.set('ny_tok',TOKEN);$('login').style.display='none';$('app').style.display='block';drawTabs();draw();}catch(e){$('lerr').textContent=e.message;store.del('ny_tok')}$('go').disabled=false}
+$('go').onclick=login;$('tok').onkeydown=e=>{if(e.key==='Enter')login()};
+$('out').onclick=()=>{store.del('ny_tok');location.reload()};
+function mark(){DIRTY=true;$('status').textContent='● فيه تعديلات لسه متحفظتش';$('status').style.color='var(--pink)'}
+addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue=''}});
+function drawTabs(){$('tabs').innerHTML='';Object.keys(SECTIONS).forEach(k=>{if(!(k in DATA))return;const b=document.createElement('button');b.textContent=SECTIONS[k][0];b.className=k===TAB?'on':'';b.onclick=()=>{TAB=k;drawTabs();draw()};$('tabs').appendChild(b)})}
+function draw(){const p=$('panel');p.innerHTML=`<h2>${SECTIONS[TAB][0]}</h2><p class="hint">${SECTIONS[TAB][1]}. اضغطي على اسم أي عنصر علشان تفتحيه.</p>`;const root=DATA;const box=document.createElement('div');p.appendChild(box);field(box,root,TAB,true);window.scrollTo(0,0)}
+function blank(v){if(Array.isArray(v))return [];if(v&&typeof v==='object'){const o={};for(const k in v)o[k]=blank(v[k]);return o}if(typeof v==='number')return 0;if(typeof v==='boolean')return true;return ''}
+function itemTitle(it,i){if(it&&typeof it==='object')return it.title||it.name||it.group||it.value||it.text||('#'+(i+1));return ''}
+function field(parent,obj,key,top){
+  const v=obj[key];
+  if(Array.isArray(v))return arrayField(parent,obj,key,top);
+  if(v&&typeof v==='object'){for(const k in v)field(parent,v,k);return}
+  const wrap=document.createElement('div');
+  if(key==='image'||key==='avatar')return imageField(wrap,parent,obj,key);
+  if(!top){const l=document.createElement('label');l.className='k';l.textContent=LABELS[key]||key;wrap.appendChild(l)}
+  let inp;
+  if(typeof v==='boolean'){inp=document.createElement('input');inp.type='checkbox';inp.checked=v;inp.style.width='auto';inp.onchange=()=>{obj[key]=inp.checked;mark()}}
+  else if(key==='category'){inp=sel(['ux','dev','both'],{ux:'UI/UX',dev:'Flutter',both:'الاتنين'},v,x=>obj[key]=x)}
+  else if(key==='icon'&&SOCIAL_ICONS.includes(v)||(key==='icon'&&obj.url!==undefined)){inp=sel(SOCIAL_ICONS,{},v,x=>obj[key]=x)}
+  else if(typeof v==='number'||key==='level'){inp=document.createElement('input');inp.type='number';inp.min=0;inp.max=100;inp.value=v;inp.oninput=()=>{obj[key]=+inp.value;mark()}}
+  else{const long=LONG.has(key)||String(v).length>70;inp=document.createElement(long?'textarea':'input');inp.value=v??'';inp.dir='auto';inp.oninput=()=>{obj[key]=inp.value;mark()}}
+  wrap.appendChild(inp);parent.appendChild(wrap);
+}
+function sel(opts,names,v,set){const s=document.createElement('select');opts.forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=names[o]||o;if(o===v)op.selected=true;s.appendChild(op)});s.onchange=()=>{set(s.value);mark()};return s}
+function imageField(wrap,parent,obj,key){
+  const l=document.createElement('label');l.className='k';l.textContent=LABELS[key]||key;wrap.appendChild(l);
+  const row=document.createElement('div');row.className='img';
+  const im=document.createElement('img');im.onerror=()=>im.style.visibility='hidden';im.onload=()=>im.style.visibility='';im.src=obj[key]||'';
+  const inp=document.createElement('input');inp.value=obj[key]||'';inp.dir='ltr';inp.placeholder='لينك الصورة أو ارفعي صورة';inp.oninput=()=>{obj[key]=inp.value;im.src=inp.value;mark()};
+  const up=document.createElement('button');up.className='btn ghost sm';up.textContent='⬆ رفع صورة';
+  const f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';
+  up.onclick=()=>f.click();
+  f.onchange=async()=>{const file=f.files[0];if(!file)return;if(file.size>5e6)return toast('الصورة أكبر من 5 ميجا، صغّريها الأول',1);up.disabled=true;up.textContent='جاري الرفع...';
+    try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});
+      const name='images/'+Date.now()+'-'+file.name.toLowerCase().replace(/[^a-z0-9.\-]/g,'-');
+      await gh(name,{method:'PUT',body:JSON.stringify({message:'Upload image '+file.name,content:b64,branch:'main'})});
+      obj[key]=name;inp.value=name;im.src=URL.createObjectURL(file);mark();toast('✓ الصورة اترفعت. اضغطي "حفظ ونشر" علشان تظهر في الموقع')}
+    catch(e){toast(e.message,1)}up.disabled=false;up.textContent='⬆ رفع صورة';f.value=''};
+  row.append(im,inp,up,f);wrap.appendChild(row);parent.appendChild(wrap);
+}
+function arrayField(parent,obj,key,top){
+  const arr=obj[key];const wrap=document.createElement('div');
+  if(!top){const l=document.createElement('label');l.className='k';l.textContent=LABELS[key]||key;wrap.appendChild(l)}
+  const list=document.createElement('div');list.className=top?'':'arr';wrap.appendChild(list);
+  const redraw=()=>{list.innerHTML='';arr.forEach((it,i)=>{
+    const box=document.createElement('div');box.className=typeof it==='object'?'box':'';
+    const bar=document.createElement('div');bar.className='bar';if(typeof it!=='object')bar.style.marginTop='6px';
+    const t=document.createElement('b');t.textContent=typeof it==='object'?itemTitle(it,i):'';
+    const mk=(txt,fn,cls)=>{const b=document.createElement('button');b.className='btn ghost sm '+(cls||'');b.textContent=txt;b.title=txt;b.onclick=fn;return b};
+    if(typeof it!=='object'){const inp=document.createElement(String(it).length>70||key==='paragraphs'?'textarea':'input');inp.value=it;inp.dir='auto';inp.oninput=()=>{arr[i]=inp.value;mark()};bar.appendChild(inp)}else bar.appendChild(t);
+    bar.append(mk('▲',()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];mark();redraw()}}),mk('▼',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];mark();redraw()}}),mk('🗑',()=>{if(confirm('متأكدة إنك عايزة تمسحي ده؟')){arr.splice(i,1);mark();redraw()}},'danger'));
+    box.appendChild(bar);
+    if(typeof it==='object'){const body=document.createElement('div');const closed=arr.length>3&&OPEN!==it;body.style.display=closed?'none':'';t.style.cursor='pointer';t.textContent=(closed?'▸ ':'▾ ')+t.textContent;t.onclick=()=>{const c=body.style.display==='none';body.style.display=c?'':'none';t.textContent=(c?'▾ ':'▸ ')+itemTitle(it,i)};for(const k in it)field(body,it,k);box.appendChild(body)}
+    list.appendChild(box)});};
+  redraw();
+  const add=document.createElement('button');add.className='btn sm add';add.textContent='+ إضافة جديد';
+  add.onclick=()=>{const tpl=arr.length?blank(arr[0]):'';if(key==='projects')Object.assign(tpl,{category:'ux',linkText:'View case study →'});if(key==='socials')tpl.icon='website';if(tpl&&typeof tpl==='object'&&'level' in tpl)tpl.level=70;OPEN=tpl;(key==='projects'||key==='experience')?arr.unshift(tpl):arr.push(tpl);mark();redraw();((key==='projects'||key==='experience')?list.firstChild:list.lastChild).scrollIntoView({behavior:'smooth',block:'center'});toast('✓ اتضاف. املي البيانات وبعدين اضغطي حفظ')};
+  wrap.appendChild(add);parent.appendChild(wrap);
+}
+$('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent='جاري الحفظ...';
+  try{const j=await gh(FILE,{method:'PUT',body:JSON.stringify({message:'✏️ Update portfolio content',content:b64e(JSON.stringify(DATA,null,2)+'\n'),sha:SHA,branch:'main'})});
+    SHA=j.content.sha;DIRTY=false;$('status').textContent='✓ اتحفظ. الموقع هيتحدث خلال دقيقة تقريباً';$('status').style.color='var(--ok)';toast('✓ اتحفظ! التعديلات هتظهر في الموقع خلال دقيقة')}
+  catch(e){toast(e.message.includes('409')?'الملف اتغير من مكان تاني. اعملي ريفريش وجربي تاني':e.message,1)}
+  b.disabled=false;b.textContent='💾 حفظ ونشر'};
+const saved=store.get('ny_tok');if(saved){TOKEN=saved;login()}
+</script>
+</body>
+</html>
