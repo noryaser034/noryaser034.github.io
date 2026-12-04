@@ -137,6 +137,15 @@ footer{border-top:2px solid var(--bg2);padding:26px 0;text-align:center;color:va
 @keyframes pop{50%{transform:scale(1.25)}}
 .views{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:'Press Start 2P';font-size:9px;color:var(--muted);border:2px solid var(--bg2);padding:8px 12px;background:rgba(35,20,69,.6)}
 .views b{color:var(--cyan);font-weight:400}
+.music{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border:2px solid var(--purple);box-shadow:4px 4px 0 var(--bg2);color:var(--lav);font-family:'Press Start 2P';font-size:9px;cursor:pointer;transition:.2s}
+.music:hover{border-color:var(--pink);transform:translate(-1px,-1px)}
+.music.on{border-color:var(--pink);box-shadow:4px 4px 0 var(--purple)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:3px;background:var(--pink);display:block}
+.music.on .eq i{animation:eq .8s steps(4) infinite}
+.music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.4s}.music.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+@media(max-width:600px){.music .lbl{display:none}}
 /* reveal */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .rv.show{opacity:1;transform:none}
@@ -203,6 +212,31 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.like');if
   ls.set(k,'1');b.classList.add('on');b.querySelector('.h').textContent='♥';const n=b.querySelector('.n');n.textContent=(+n.textContent||0)+1;
   const v=await cnt('/hit/'+NS+'/'+k);if(v)n.textContent=v;
   document.querySelectorAll('.like[data-k="'+k+'"]').forEach(x=>{if(x!==b){x.classList.add('on');x.querySelector('.h').textContent='♥';x.querySelector('.n').textContent=n.textContent}})},true);
+
+/* ---------- music ---------- */
+const Music={on:false,ctx:null,timer:null,audio:null,cfg:null,step:0,next:0,
+init(cfg){if(!cfg||!cfg.show)return;this.cfg=cfg;const b=document.createElement('button');b.className='music';b.id='musicBtn';b.setAttribute('aria-label','Toggle music');
+b.innerHTML='<span class="eq"><i></i><i></i><i></i><i></i></span><span class="lbl">♪ '+esc(cfg.label||'MUSIC')+'</span> <span class="st">OFF</span>';
+b.onclick=()=>this.toggle();document.body.appendChild(b);this.btn=b},
+vol(){return Math.max(0,Math.min(100,+this.cfg.volume||35))/100},
+toggle(){this.on?this.stop():this.start();this.btn.classList.toggle('on',this.on);this.btn.querySelector('.st').textContent=this.on?'ON':'OFF'},
+start(){this.on=true;if(this.cfg.audio){if(!this.audio){this.audio=new Audio(this.cfg.audio);this.audio.loop=true}this.audio.volume=this.vol();this.audio.play().catch(()=>{});return}
+ if(!this.ctx){this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.connect(this.ctx.destination)}
+ this.ctx.resume();this.master.gain.value=this.vol()*0.5;this.next=this.ctx.currentTime+0.05;this.timer=setInterval(()=>this.sched(),25)},
+stop(){this.on=false;if(this.audio)this.audio.pause();clearInterval(this.timer);if(this.ctx)this.ctx.suspend()},
+note(f,t,d,type,g){const o=this.ctx.createOscillator(),v=this.ctx.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(v).connect(this.master);o.start(t);o.stop(t+d+0.02)},
+hat(t){const n=this.ctx.sampleRate*0.03,buf=this.ctx.createBuffer(1,n,this.ctx.sampleRate),a=buf.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=this.ctx.createBufferSource(),g=this.ctx.createGain(),f=this.ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(0.05,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.03);s.buffer=buf;s.connect(f).connect(g).connect(this.master);s.start(t)},
+sched(){const m=n=>440*Math.pow(2,(n-69)/12),sp=60/112/4;
+ // chords: Am F C G (midi roots), arps & an original lead line (0 = rest)
+ const roots=[57,53,48,55],tri=[[0,3,7],[0,4,7],[0,4,7],[0,4,7]];
+ const lead=[76,0,74,72,74,0,76,0, 72,0,69,0,72,74,0,0, 79,0,76,74,76,0,79,0, 74,0,71,72,74,0,0,0, 76,0,74,72,69,0,72,0, 77,76,74,72,74,0,0,0, 72,74,76,0,79,0,76,0, 74,0,72,71,72,0,0,0];
+ while(this.next<this.ctx.currentTime+0.12){const s=this.step,bar=Math.floor(s/16)%4,i=s%16,r=roots[bar],c=tri[bar];const t=this.next;
+  this.note(m(r+12+c[i%3]+(i%6>2?12:0)),t,sp*0.9,'square',0.045);
+  if(i%4===0)this.note(m(r-12),t,sp*3.5,'triangle',0.22);
+  if(i%2===1)this.hat(t);
+  const ln=lead[s%64];if(ln)this.note(m(ln),t,sp*1.8,'square',0.07);
+  this.step=(s+1)%64;this.next+=sp}}
+};
 function render(d){
 const p=d.profile,a=d.about,f=d.featured;
 let h=`<header class="wrap hero" id="top"><div>
@@ -240,6 +274,7 @@ document.getElementById('fname').textContent=(p.firstName+' '+p.lastName).toUppe
 document.title=`${p.firstName} ${p.lastName} · UI/UX Designer & Flutter Developer`;
 start(p.roles);
 counters();
+Music.init(d.music);
 }
 function start(L){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});

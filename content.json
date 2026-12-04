@@ -345,5 +345,11 @@
       "handle": "Nourhan Yaser",
       "url": "https://wa.me/201204642855"
     }
-  ]
+  ],
+  "music": {
+    "show": true,
+    "label": "8-BIT VIBES",
+    "audio": "",
+    "volume": 35
+  }
 }
