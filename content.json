@@ -348,8 +348,8 @@
   ],
   "music": {
     "show": true,
-    "label": "8-BIT VIBES",
-    "audio": "",
+    "label": "Sound",
+    "audio": "music/1796349551760-kawaiiwork-lovely-garden-540008.mp3",
     "volume": 35,
     "autoplay": true
   }
