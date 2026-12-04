@@ -350,6 +350,7 @@
     "show": true,
     "label": "8-BIT VIBES",
     "audio": "",
-    "volume": 35
+    "volume": 35,
+    "autoplay": true
   }
 }

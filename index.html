@@ -217,13 +217,24 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.like');if
 const Music={on:false,ctx:null,timer:null,audio:null,cfg:null,step:0,next:0,
 init(cfg){if(!cfg||!cfg.show)return;this.cfg=cfg;const b=document.createElement('button');b.className='music';b.id='musicBtn';b.setAttribute('aria-label','Toggle music');
 b.innerHTML='<span class="eq"><i></i><i></i><i></i><i></i></span><span class="lbl">♪ '+esc(cfg.label||'MUSIC')+'</span> <span class="st">OFF</span>';
-b.onclick=()=>this.toggle();document.body.appendChild(b);this.btn=b},
+b.onclick=()=>this.toggle();document.body.appendChild(b);this.btn=b;this.auto()},
 vol(){return Math.max(0,Math.min(100,+this.cfg.volume||35))/100},
-toggle(){this.on?this.stop():this.start();this.btn.classList.toggle('on',this.on);this.btn.querySelector('.st').textContent=this.on?'ON':'OFF'},
-start(){this.on=true;if(this.cfg.audio){if(!this.audio){this.audio=new Audio(this.cfg.audio);this.audio.loop=true}this.audio.volume=this.vol();this.audio.play().catch(()=>{});return}
+ui(){this.btn.classList.toggle('on',this.on);this.btn.querySelector('.st').textContent=this.on?'ON':'OFF'},
+pref(v){try{v?localStorage.setItem('ny_music',v):localStorage.removeItem('ny_music')}catch(e){}},
+prefOff(){try{return localStorage.getItem('ny_music')==='off'}catch(e){return false}},
+toggle(){if(this.on){this.stop();this.pref('off')}else{this.pref(null);this.start()}},
+start(){this.on=true;this.ui();
+ if(this.cfg.audio){if(!this.audio){this.audio=new Audio(this.cfg.audio);this.audio.loop=true}this.audio.volume=this.vol();return this.audio.play().then(()=>true,()=>false)}
  if(!this.ctx){this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.connect(this.ctx.destination)}
- this.ctx.resume();this.master.gain.value=this.vol()*0.5;this.next=this.ctx.currentTime+0.05;this.timer=setInterval(()=>this.sched(),25)},
-stop(){this.on=false;if(this.audio)this.audio.pause();clearInterval(this.timer);if(this.ctx)this.ctx.suspend()},
+ this.master.gain.value=this.vol()*0.5;clearInterval(this.timer);
+ const p=this.ctx.resume().then(()=>this.ctx.state==='running',()=>false);
+ return Promise.race([p,new Promise(r=>setTimeout(()=>r(this.ctx.state==='running'),400))]).then(ok=>{if(ok){this.next=this.ctx.currentTime+0.05;this.timer=setInterval(()=>this.sched(),25)}return ok})},
+stop(){this.on=false;this.ui();if(this.audio)this.audio.pause();clearInterval(this.timer);if(this.ctx)this.ctx.suspend()},
+auto(){if(this.cfg.autoplay===false||this.prefOff())return;
+ this.start().then(ok=>{if(ok)return;this.stop();
+  const go=e=>{if(this.btn.contains(e.target)){off();return}off();if(!this.on&&!this.prefOff())this.start()};
+  const ev=['pointerdown','keydown','touchstart'];const off=()=>ev.forEach(n=>document.removeEventListener(n,go,true));
+  ev.forEach(n=>document.addEventListener(n,go,true))})},
 note(f,t,d,type,g){const o=this.ctx.createOscillator(),v=this.ctx.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(v).connect(this.master);o.start(t);o.stop(t+d+0.02)},
 hat(t){const n=this.ctx.sampleRate*0.03,buf=this.ctx.createBuffer(1,n,this.ctx.sampleRate),a=buf.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=this.ctx.createBufferSource(),g=this.ctx.createGain(),f=this.ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(0.05,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.03);s.buffer=buf;s.connect(f).connect(g).connect(this.master);s.start(t)},
 sched(){const m=n=>440*Math.pow(2,(n-69)/12),sp=60/112/4;
