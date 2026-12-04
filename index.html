@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nourhan Yaser · UI/UX Designer & Flutter Developer</title>
+<meta name="description" content="Nourhan Yaser — UI/UX Designer & Flutter Developer. Designed, built and published ROSIVA Beauty on Google Play and the App Store. Open to remote, freelance and full-time work.">
+<meta property="og:title" content="Nourhan Yaser · UI/UX Designer & Flutter Developer">
+<meta property="og:description" content="I design apps in Figma and build them in Flutter, from first wireframe to the app stores.">
+<meta property="og:image" content="https://noryaser034.github.io/avatar.jpg">
+<meta name="theme-color" content="#1a1033">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1033;--bg2:#2a1650;--card:#231445;--pink:#ff8fd1;--purple:#b68cff;--cyan:#7fe7ff;--lav:#e9dcff;--gold:#ffd36b;--muted:#a998cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--lav);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.px{font-family:'Press Start 2P',monospace;letter-spacing:.5px}
+#stars{position:fixed;inset:0;z-index:-1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(26,16,51,.82);backdrop-filter:blur(10px);border-bottom:2px solid var(--bg2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:12px;color:var(--pink)}
+.logo span{color:var(--cyan)}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{color:var(--muted);transition:.2s}
+.links a:hover{color:var(--pink)}
+.burger{display:none;background:none;border:2px solid var(--purple);color:var(--lav);padding:6px 10px;font-family:'Press Start 2P';font-size:10px;cursor:pointer}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;font-family:'Press Start 2P';font-size:10px;border:2px solid var(--pink);color:var(--bg);background:var(--pink);box-shadow:4px 4px 0 var(--purple);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--purple)}
+.btn.ghost{background:transparent;color:var(--lav);border-color:var(--purple);box-shadow:4px 4px 0 var(--bg2)}
+/* hero */
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding-top:50px;padding-bottom:50px}
+.tag{display:inline-block;font-size:10px;color:var(--cyan);border:2px dashed var(--cyan);padding:8px 12px;margin-bottom:22px}
+.tag i{display:inline-block;width:8px;height:8px;background:#5dff9b;margin-right:8px;animation:blink 1.2s steps(2) infinite}
+h1{font-family:'Press Start 2P';font-size:clamp(26px,4.4vw,46px);line-height:1.35;color:#fff;text-shadow:4px 4px 0 var(--purple)}
+h1 .p{color:var(--pink)}
+.typed{font-family:'Press Start 2P';font-size:clamp(11px,1.5vw,14px);color:var(--cyan);margin:22px 0;min-height:22px}
+.typed::after{content:'▌';animation:blink 1s steps(2) infinite;margin-left:4px}
+.lead{font-size:18px;color:var(--lav);max-width:560px;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.avatar{position:relative;justify-self:center}
+.avatar .frame{width:min(360px,80vw);aspect-ratio:1;border:4px solid var(--pink);box-shadow:10px 10px 0 var(--purple),-10px -10px 0 var(--cyan);image-rendering:pixelated;animation:float 5s ease-in-out infinite}
+.avatar .frame img{width:100%;height:100%;object-fit:cover}
+.bubble{position:absolute;z-index:2;top:-22px;right:-14px;background:var(--lav);color:var(--bg);font-family:'Press Start 2P';font-size:9px;padding:10px 12px;box-shadow:4px 4px 0 var(--pink);animation:float 5s ease-in-out infinite reverse}
+.chip{position:absolute;z-index:2;font-family:'Press Start 2P';font-size:9px;padding:8px 10px;background:var(--card);border:2px solid var(--cyan);color:var(--cyan);animation:float 6s ease-in-out infinite}
+.chip.c1{left:-40px;bottom:60px}.chip.c2{right:-30px;bottom:-14px;border-color:var(--gold);color:var(--gold);animation-delay:1s}
+/* sections */
+section{padding:90px 0}
+.h2{font-family:'Press Start 2P';font-size:clamp(16px,2.4vw,22px);color:#fff;margin-bottom:12px}
+.h2 span{color:var(--pink)}
+.sub{color:var(--muted);margin-bottom:42px;max-width:640px}
+.card{background:var(--card);border:2px solid var(--bg2);padding:26px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--purple);box-shadow:6px 6px 0 var(--purple)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-30px}
+.stat{text-align:center;padding:22px 10px}
+.stat b{display:block;font-family:'Press Start 2P';font-size:22px;color:var(--pink);margin-bottom:10px}
+.stat small{color:var(--muted);font-size:13px}
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+.about p{margin-bottom:16px;font-size:17px}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:14px;align-items:center;padding:14px 18px}
+.fact .ic{font-size:20px}
+.fact b{color:#fff}
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc .ic{font-size:30px;margin-bottom:14px}
+.svc h3{font-family:'Press Start 2P';font-size:11px;color:var(--cyan);margin-bottom:12px;line-height:1.6}
+.svc p{color:var(--muted);font-size:15px}
+/* featured */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:34px;border:2px solid var(--pink);background:linear-gradient(135deg,#2a1650,#1a1033);box-shadow:8px 8px 0 var(--purple)}
+.feat .label{font-family:'Press Start 2P';font-size:9px;color:var(--gold);margin-bottom:14px}
+.feat h3{font-family:'Press Start 2P';font-size:20px;color:#fff;margin-bottom:16px;line-height:1.5}
+.feat ul{list-style:none;margin:18px 0 24px}
+.feat li{padding-left:22px;position:relative;margin-bottom:8px;color:var(--lav)}
+.feat li::before{content:'▸';position:absolute;left:0;color:var(--pink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:12px;padding:4px 10px;border:1px solid var(--purple);color:var(--purple)}
+/* work grid */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font-family:'Press Start 2P';font-size:9px;padding:10px 14px;background:transparent;border:2px solid var(--bg2);color:var(--muted);cursor:pointer}
+.filters button.on{border-color:var(--pink);color:var(--pink)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.w{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.w .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
+.w .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.w:hover .thumb img{transform:scale(1.07)}
+.w .body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+.w .kind{font-family:'Press Start 2P';font-size:8px;color:var(--cyan);margin-bottom:10px}
+.w h4{font-size:19px;color:#fff;margin-bottom:6px}
+.w p{color:var(--muted);font-size:14px;flex:1}
+.w .go{margin-top:14px;font-size:13px;color:var(--pink);font-weight:700}
+.w.hide{display:none}
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:4px;background:repeating-linear-gradient(var(--purple) 0 8px,transparent 8px 14px)}
+.ti{position:relative;margin-bottom:26px}
+.ti::before{content:'';position:absolute;left:-31px;top:24px;width:14px;height:14px;background:var(--pink);box-shadow:3px 3px 0 var(--purple)}
+.ti .when{font-family:'Press Start 2P';font-size:9px;color:var(--gold);margin-bottom:8px}
+.ti h4{color:#fff;font-size:18px}
+.ti .at{color:var(--cyan);font-size:14px;margin-bottom:8px}
+.ti p{color:var(--muted);font-size:15px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sk h4{font-family:'Press Start 2P';font-size:10px;color:var(--pink);margin-bottom:16px}
+.bar{margin-bottom:13px}
+.bar div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bar i{display:block;height:10px;background:var(--bg2);position:relative}
+.bar i::after{content:'';position:absolute;inset:0;width:var(--w);background:repeating-linear-gradient(90deg,var(--pink) 0 10px,var(--purple) 10px 12px);transform-origin:left;transform:scaleX(0);transition:transform 1.2s ease}
+.show .bar i::after{transform:scaleX(1)}
+/* contact */
+.contact{text-align:center}
+.contact .big{font-family:'Press Start 2P';font-size:clamp(16px,3vw,28px);color:#fff;line-height:1.5;margin-bottom:18px}
+.contact .big span{color:var(--pink)}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0}
+.soc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px}
+.soc svg{width:30px;height:30px;fill:var(--lav);transition:fill .2s}
+.soc:hover svg{fill:var(--pink)}
+.soc b{font-size:15px;color:#fff}
+.soc small{color:var(--muted);font-size:12px;word-break:break-all}
+footer{border-top:2px solid var(--bg2);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.rv.show{opacity:1;transform:none}
+@keyframes blink{50%{opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+/* responsive */
+@media(max-width:900px){
+.hero,.about,.feat{grid-template-columns:1fr}
+.avatar{order:-1;margin-top:20px}
+.grid3,.work,.skills{grid-template-columns:1fr 1fr}
+.stats,.socials{grid-template-columns:1fr 1fr}
+.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 22px;border-bottom:2px solid var(--bg2)}
+.links.open{display:flex}
+.burger{display:block}
+}
+@media(max-width:600px){.grid3,.work,.skills{grid-template-columns:1fr}.chip.c1{left:-6px}.chip.c2{right:-6px}.bubble{right:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<nav><div class="wrap">
+  <a href="#top" class="logo px">&lt;NY<span>/</span>&gt;</a>
+  <div class="links" id="links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">MENU</button>
+</div></nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <div class="tag px"><i></i>OPEN TO WORK · REMOTE / FREELANCE</div>
+    <h1>Hi, I'm<br><span class="p">Nourhan</span> Yaser</h1>
+    <div class="typed" id="typed"></div>
+    <p class="lead">I design apps in Figma and build them in Flutter. I took <b>ROSIVA Beauty</b> from the first wireframe to a live release on Google Play and the App Store, on my own.</p>
+    <div class="cta">
+      <a class="btn" href="#work">▶ VIEW MY WORK</a>
+      <a class="btn ghost" href="#contact">✉ HIRE ME</a>
+    </div>
+  </div>
+  <div class="avatar">
+    <div class="bubble">hello_world();</div>
+    <div class="frame"><img src="avatar.jpg" alt="Pixel-art portrait of Nourhan Yaser"></div>
+    <div class="chip c1">FIGMA ✦</div>
+    <div class="chip c2">FLUTTER ✦</div>
+  </div>
+</header>
+
+<div class="wrap stats">
+  <div class="card stat rv"><b>1</b><small>App live on Google Play &amp; App Store</small></div>
+  <div class="card stat rv"><b>9+</b><small>UI/UX case studies on Behance</small></div>
+  <div class="card stat rv"><b>10+</b><small>Flutter projects on GitHub</small></div>
+  <div class="card stat rv"><b>2</b><small>Roles: designer + developer</small></div>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2 class="h2 rv">// ABOUT <span>ME</span></h2>
+  <p class="sub rv">A designer who codes, and a developer who designs.</p>
+  <div class="about">
+    <div class="rv">
+      <p>I'm a UI/UX Designer and Flutter Developer with a B.Sc. in Information Technology from Sinai University. I like owning a product end to end: researching users, mapping flows, designing every screen, then building and shipping it.</p>
+      <p>Because I build what I design, my designs are realistic to implement and hand off cleanly to developers. And because I design what I build, the apps I ship keep the details that usually get lost between Figma and code.</p>
+      <p>I'm open to remote roles, freelance projects and full-time positions in Cairo.</p>
+    </div>
+    <div class="facts rv">
+      <div class="card fact"><span class="ic">🎓</span><div><b>B.Sc. Information Technology</b><br><small>Sinai University · 2022 – 2025</small></div></div>
+      <div class="card fact"><span class="ic">🏅</span><div><b>UI/UX Design Internship</b><br><small>ITI · 2024</small></div></div>
+      <div class="card fact"><span class="ic">📍</span><div><b>Egypt</b><br><small>Open to remote & relocation to Cairo</small></div></div>
+      <div class="card fact"><span class="ic">💬</span><div><b>Arabic (native) · English (B1)</b><br><small>Languages</small></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 class="h2 rv">// WHAT I <span>DO</span></h2>
+  <p class="sub rv">From the idea to the store listing.</p>
+  <div class="grid3">
+    <div class="card svc rv"><div class="ic">🎨</div><h3>UI/UX DESIGN</h3><p>User research, personas, user flows, wireframes, high-fidelity UI and interactive prototypes in Figma, for mobile and web.</p></div>
+    <div class="card svc rv"><div class="ic">📱</div><h3>FLUTTER APPS</h3><p>Cross-platform apps with Cubit/BLoC, Clean Architecture, REST APIs and Firebase, published to Google Play and the App Store.</p></div>
+    <div class="card svc rv"><div class="ic">✨</div><h3>AI FEATURES</h3><p>Smart features powered by Gemini and Firebase AI Logic, like ROSIVA's AI search assistant that filters products for users.</p></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 class="h2 rv">// FEATURED <span>PROJECT</span></h2>
+  <p class="sub rv">Designed, built and published solo.</p>
+  <div class="feat rv">
+    <div>
+      <div class="label">★ LIVE ON BOTH STORES</div>
+      <h3>ROSIVA Beauty</h3>
+      <p>An AI-powered beauty app that I took from idea to release as the only designer and developer.</p>
+      <ul>
+        <li>Designed every screen in Figma, then built it in Flutter</li>
+        <li>Gemini AI search assistant that narrows and filters products</li>
+        <li>Firebase Authentication + Cloud Firestore, state with Cubit</li>
+        <li>Handled the whole publishing process on both stores</li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.rosiva.beautyapp" target="_blank" rel="noopener">▶ GOOGLE PLAY</a>
+        <a class="btn ghost" href="https://apps.apple.com/us/app/rosiva-beauty/id6811659445" target="_blank" rel="noopener"> APP STORE</a>
+      </div>
+      <div class="tags"><span>Figma</span><span>Flutter</span><span>Cubit</span><span>Firebase</span><span>Gemini</span></div>
+    </div>
+    <img src="project1.svg" alt="ROSIVA Beauty project card">
+  </div>
+
+  <h2 class="h2 rv" style="margin-top:90px">// MORE <span>WORK</span></h2>
+  <p class="sub rv">UI/UX case studies and Flutter builds.</p>
+  <div class="filters rv" id="filters">
+    <button class="on" data-f="all">ALL</button><button data-f="ux">UI/UX</button><button data-f="dev">FLUTTER</button>
+  </div>
+  <div class="work" id="grid">
+    <a class="card w rv" data-k="ux dev" href="https://www.behance.net/gallery/252848443/NSINAI" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/8afa91252848443.Y3JvcCw1OTAxLDQ2MTYsODAzLDA.png" alt="NSINAI"></div><div class="body"><div class="kind">UI/UX + FLUTTER</div><h4>NSINAI</h4><p>A tourism guide for Al-Arish and North Sinai. Designed the UX/UI, then built it in Flutter on a .NET REST API.</p><span class="go">View case study →</span></div></a>
+    <a class="card w rv" data-k="ux" href="https://www.behance.net/gallery/237421793/Dar-EL-Teb" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/56d55e237421793.Y3JvcCwxNTIwLDExODksMTk5LDA.png" alt="Dar EL-Teb"></div><div class="body"><div class="kind">FREELANCE · UI/UX</div><h4>Dar El-Teb</h4><p>Full UI for a medical lab app: test booking, results tracking and a user dashboard, from wireframes to prototype.</p><span class="go">View case study →</span></div></a>
+    <a class="card w rv" data-k="ux" href="https://www.behance.net/gallery/229047435/Su-Attendance" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/17b4f1229047435.Y3JvcCwxMzgwLDEwODAsNzgsMA.png" alt="SU Attendance"></div><div class="body"><div class="kind">GRADUATION PROJECT</div><h4>SU Attendance</h4><p>A QR-code attendance app that replaces manual roll-call with automated check-in.</p><span class="go">View case study →</span></div></a>
+    <a class="card w rv" data-k="ux" href="https://www.behance.net/gallery/207608345/ROBOT-HUB" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/fa7365207608345.Y3JvcCwxNDM1LDExMjIsMTQsMA.png" alt="Robot Hub"></div><div class="body"><div class="kind">ITI INTERNSHIP</div><h4>Robot Hub</h4><p>A complete app UI built from UX research: personas, user flows and prototyped final screens.</p><span class="go">View case study →</span></div></a>
+    <a class="card w rv" data-k="ux" href="https://www.behance.net/gallery/242376035/Ketaby" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/c920e2242376035.Y3JvcCwxOTIwLDE1MDEsMCwxODAx.png" alt="Ketaby"></div><div class="body"><div class="kind">UI/UX</div><h4>Ketaby</h4><p>A reading and bookstore app concept, designed in Figma.</p><span class="go">View case study →</span></div></a>
+    <a class="card w rv" data-k="ux" href="https://www.behance.net/gallery/239437811/EGY-HUB" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/557b79239437811.Y3JvcCwxNTY3LDEyMjUsMjU2LDA.png" alt="EGY HUB"></div><div class="body"><div class="kind">UI/UX</div><h4>EGY HUB</h4><p>An app design project, from user flows to polished screens.</p><span class="go">View case study →</span></div></a>
+    <a class="card w rv" data-k="dev" href="https://github.com/noryaser034/bookia" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="project2.svg" alt="Bookia"></div><div class="body"><div class="kind">FLUTTER</div><h4>Bookia</h4><p>A bookstore app following Clean Architecture with Cubit, connected to a REST API tested in Postman.</p><span class="go">View code →</span></div></a>
+    <a class="card w rv" data-k="dev" href="https://github.com/noryaser034/zara_flutter" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="project3.svg" alt="Zara App"></div><div class="body"><div class="kind">FLUTTER · TEAM LEAD</div><h4>Zara App</h4><p>Led the team on a UI-focused shopping app, splitting screens and coordinating work through Git/GitHub.</p><span class="go">View code →</span></div></a>
+    <a class="card w rv" data-k="ux" href="https://www.behance.net/noryaser" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/5892e4207713847.Y3JvcCwxOTIwLDE1MDEsMCwyNzA.png" alt="More on Behance"></div><div class="body"><div class="kind">BEHANCE</div><h4>Speak Up, Candle Shop & more</h4><p>More design projects and explorations on my Behance profile.</p><span class="go">See all on Behance →</span></div></a>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2 class="h2 rv">// EXPERIENCE <span>LOG</span></h2>
+  <p class="sub rv">Where I've designed and built things.</p>
+  <div class="tl">
+    <div class="ti rv"><div class="card"><div class="when">2025 – NOW</div><h4>Solo Designer & Developer</h4><div class="at">ROSIVA Beauty · Google Play & App Store</div><p>Designed, built and published an AI beauty app end to end with Flutter, Firebase and Gemini.</p></div></div>
+    <div class="ti rv"><div class="card"><div class="when">09/2025 – 10/2025</div><h4>Freelance UI/UX Designer</h4><div class="at">Dar El-Teb</div><p>Delivered the full UI for a medical lab app, revised flows based on client feedback and kept branding consistent across mobile and web.</p></div></div>
+    <div class="ti rv"><div class="card"><div class="when">10/2024 – 11/2024</div><h4>UI/UX Intern</h4><div class="at">ITI · Information Technology Institute</div><p>Designed the Robot Hub app from research to prototype, presented it and earned the completion certificate.</p></div></div>
+    <div class="ti rv"><div class="card"><div class="when">2022 – 2025</div><h4>B.Sc. Information Technology</h4><div class="at">Sinai University</div><p>Graduation project: SU Attendance, a QR-code attendance app.</p></div></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2 class="h2 rv">// SKILL <span>TREE</span></h2>
+  <p class="sub rv">The tools I use every day.</p>
+  <div class="skills">
+    <div class="card sk rv"><h4>DESIGN</h4>
+      <div class="bar"><div><span>Figma</span></div><i style="--w:90%"></i></div>
+      <div class="bar"><div><span>Wireframing & Prototyping</span></div><i style="--w:88%"></i></div>
+      <div class="bar"><div><span>User Research & Flows</span></div><i style="--w:80%"></i></div>
+      <div class="bar"><div><span>Responsive UI</span></div><i style="--w:82%"></i></div>
+    </div>
+    <div class="card sk rv"><h4>DEVELOPMENT</h4>
+      <div class="bar"><div><span>Flutter & Dart</span></div><i style="--w:85%"></i></div>
+      <div class="bar"><div><span>Cubit / BLoC / Provider</span></div><i style="--w:80%"></i></div>
+      <div class="bar"><div><span>REST APIs</span></div><i style="--w:78%"></i></div>
+      <div class="bar"><div><span>Clean Architecture</span></div><i style="--w:72%"></i></div>
+    </div>
+    <div class="card sk rv"><h4>TOOLS & CLOUD</h4>
+      <div class="bar"><div><span>Firebase</span></div><i style="--w:80%"></i></div>
+      <div class="bar"><div><span>Gemini / Firebase AI Logic</span></div><i style="--w:70%"></i></div>
+      <div class="bar"><div><span>Git & GitHub</span></div><i style="--w:80%"></i></div>
+      <div class="bar"><div><span>Store Publishing</span></div><i style="--w:78%"></i></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2 class="h2 rv">// LET'S <span>TALK</span></h2>
+  <p class="big rv">Got an idea?<br>Let's turn it into an <span>app</span> 🚀</p>
+  <p class="sub rv" style="margin:0 auto">Open to remote roles, freelance projects and full-time positions.</p>
+  <div class="cta rv" style="justify-content:center;margin-top:28px"><a class="btn" href="mailto:nor.yaser034@gmail.com">✉ nor.yaser034@gmail.com</a></div>
+  <div class="socials">
+    <a class="card soc rv" href="https://www.linkedin.com/in/nourhan-yaser-72b510227" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><b>LinkedIn</b><small>nourhan-yaser</small></a>
+    <a class="card soc rv" href="https://www.behance.net/noryaser" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.8 11.3c.9-.4 1.4-1.1 1.4-2.2C9.2 6.9 7.6 6 5.5 6H0v12h5.7c2.2 0 4.2-1 4.2-3.4 0-1.5-.7-2.6-2.1-3.3zM2.6 8h2.4c.9 0 1.7.3 1.7 1.3 0 1-.7 1.3-1.6 1.3H2.6V8zm2.7 8H2.6v-3.3h2.8c1.1 0 1.8.5 1.8 1.7 0 1.2-.9 1.6-1.9 1.6zM15.5 7h4.8v1.2h-4.8zm5.8 6.6c0-2.6-1.5-4.7-4.2-4.7-2.6 0-4.4 2-4.4 4.6 0 2.7 1.7 4.6 4.4 4.6 2.1 0 3.4-.9 4-2.9h-2.1c-.2.7-1.1 1.1-1.8 1.1-1.3 0-2-.8-2-2.1h6.1v-.6zm-6.1-1c.1-1.1.8-1.8 1.9-1.8s1.7.7 1.8 1.8h-3.7z"/></svg><b>Behance</b><small>noryaser</small></a>
+    <a class="card soc rv" href="https://github.com/noryaser034" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><b>GitHub</b><small>noryaser034</small></a>
+    <a class="card soc rv" href="https://www.facebook.com/profile.php?id=61580986562465" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><b>Facebook</b><small>Nourhan Yaser</small></a>
+    <a class="card soc rv" href="https://www.upwork.com/freelancers/~0156d092f8abe2b52b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.56 13.86c-1.1 0-2.13-.47-3.07-1.23l.23-1.07.01-.04c.2-1.14.85-3.05 2.83-3.05a2.7 2.7 0 0 1 0 5.39zm0-8.11c-2.52 0-4.48 1.64-5.27 4.33-1.21-1.82-2.13-4.01-2.66-5.86H7.92v7.07a2.5 2.5 0 1 1-5 0V4.22H.2v7.07a5.22 5.22 0 1 0 10.44 0v-1.19c.5 1.03 1.1 2.07 1.84 3l-1.56 7.33h2.77l1.13-5.32c.98.63 2.12 1.03 3.43 1.03a5.43 5.43 0 0 0 0-10.86z"/></svg><b>Upwork</b><small>Hire me freelance</small></a>
+    <a class="card soc rv" href="https://wellfound.com/u/nourhan-yaser" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h3.6l2.2 9.2L10.4 5h3.2l2.6 9.2L18.4 5H22l-4.1 14h-3.4l-2.5-8.6L9.5 19H6.1zM21 15.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z"/></svg><b>Wellfound</b><small>nourhan-yaser</small></a>
+    <a class="card soc rv" href="https://wuzzuf.net/me/nourhan-yaser-6be014a963" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M1 5h3.5l2 9 2.4-9h3.2l2.4 9 2-9H20l-3.8 14h-3.3L10.5 10 8 19H4.8z"/><rect x="20" y="15" width="3.5" height="4"/></svg><b>Wuzzuf</b><small>nourhan-yaser</small></a>
+    <a class="card soc rv" href="mailto:nor.yaser034@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 8.5L2.3 6.2v.3L12 13l9.7-6.5v-.3z"/></svg><b>Email</b><small>nor.yaser034@gmail.com</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap px" style="font-size:9px;line-height:2">© <span id="yr"></span> NOURHAN YASER · DESIGNED &amp; BUILT WITH ♥ AND PIXELS</div></footer>
+
+<script>
+// starfield
+(function(){const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,S=[];const cols=['#ff8fd1','#b68cff','#7fe7ff','#e9dcff'];
+function r(){W=c.width=innerWidth;H=c.height=innerHeight;S=[];for(let i=0;i<Math.min(140,W/8);i++)S.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()<.2?4:2,v:.1+Math.random()*.35,c:cols[i%4],t:Math.random()*6})}
+addEventListener('resize',r);r();const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function f(){x.clearRect(0,0,W,H);for(const p of S){p.t+=.03;if(!still){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}}x.globalAlpha=.35+.45*Math.abs(Math.sin(p.t));x.fillStyle=p.c;x.fillRect(p.x|0,p.y|0,p.s,p.s)}requestAnimationFrame(f)})()})();
+// typing
+(function(){const L=['> UI/UX Designer','> Flutter Developer','> Figma → Flutter → Store','> Open to remote work'];const el=document.getElementById('typed');let i=0,j=0,d=false;
+(function t(){const w=L[i];el.textContent=w.slice(0,j);if(!d&&j<w.length)j++;else if(d&&j>0)j--;else if(!d){d=true;return setTimeout(t,1600)}else{d=false;i=(i+1)%L.length}setTimeout(t,d?35:75)})()})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// filters
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#grid .w').forEach(w=>w.classList.toggle('hide',f!=='all'&&!w.dataset.k.includes(f)))});
+// menu
+const lk=document.getElementById('links');document.getElementById('burger').onclick=()=>lk.classList.toggle('open');lk.onclick=()=>lk.classList.remove('open');
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
