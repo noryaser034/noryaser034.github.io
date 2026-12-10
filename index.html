@@ -213,6 +213,22 @@ footer{border-top:2px solid var(--bg2);padding:26px 0;text-align:center;color:va
 }
 @media(max-width:600px){.grid3,.work,.skills{grid-template-columns:1fr}.chip.c1{left:-6px}.chip.c2{right:-6px}.bubble{right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.chip.c3{left:-48px;top:70px;border-color:var(--pink);color:var(--pink);animation-delay:.5s}
+.chip.c4{right:-40px;top:120px;border-color:var(--lav);color:var(--lav);animation-delay:1.6s}
+.w,.rl{position:relative;transition:transform .25s,box-shadow .25s}
+.w:hover,.rl:hover{transform:translate(-4px,-6px) rotate(-.4deg);box-shadow:8px 10px 0 var(--pink)}
+.w .thumb{position:relative}
+.lvl{position:absolute;top:10px;left:10px;font-family:'Press Start 2P';font-size:8px;background:var(--gold);color:var(--bg);padding:6px 8px;box-shadow:3px 3px 0 var(--bg)}
+.play{position:absolute;left:50%;bottom:14px;transform:translate(-50%,30px);opacity:0;font-family:'Press Start 2P';font-size:8px;background:var(--pink);color:#fff;padding:8px 10px;white-space:nowrap;transition:.3s}
+.w:hover .play{opacity:1;transform:translate(-50%,0);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:var(--purple)}}
+.xp{height:8px;background:var(--bg2)}.xp i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 10px);transition:width 1.2s steps(12)}
+.w.show .xp i,.w:hover .xp i{width:var(--w)}
+.stage{position:absolute;z-index:3;top:10px;left:10px;font-family:'Press Start 2P';font-size:8px;background:var(--cyan);color:var(--bg);padding:6px 8px;box-shadow:3px 3px 0 var(--bg)}
+.hp{height:8px;margin-top:14px;background:var(--bg2);border:2px solid var(--bg2)}.hp i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#4ade80 0 8px,transparent 8px 10px);transition:width 1.4s steps(14)}
+.rl.show .hp i,.rl:hover .hp i{width:100%}
+@media(prefers-reduced-motion:reduce){.w:hover,.rl:hover{transform:none}.play{animation:none!important}}
 </style>
 </head>
 <body>
@@ -310,7 +326,7 @@ ${p.openToWork?`<div class="tag px"><i></i>${esc(p.openToWorkText)}</div>`:''}
 <div class="typed" id="typed"></div><p class="lead">${p.lead}</p>
 <div class="cta"><a class="btn" href="#work">▶ VIEW MY WORK</a><a class="btn ghost" href="#cv">⬇ DOWNLOAD CV</a><a class="btn ghost" href="#contact">✉ HIRE ME</a></div><div class="views">👁 <b id="vc">…</b> PROFILE VIEWS</div></div>
 <div class="avatar"><div class="bubble">${esc(p.bubble)}</div><div class="frame"><img src="${esc(p.avatar)}" alt="${esc(p.firstName)} ${esc(p.lastName)}"></div>
-<div class="chip c1">${esc(p.chip1)}</div><div class="chip c2">${esc(p.chip2)}</div></div></header>
+<div class="chip c1">${esc(p.chip1)}</div><div class="chip c2">${esc(p.chip2)}</div><div class="chip c3">${esc(p.chip3||"🎬 VIDEO EDITOR")}</div><div class="chip c4">${esc(p.chip4||"✂ REELS & MOTION")}</div></div></header>
 <div class="wrap stats">${d.stats.map(s=>`<div class="card stat rv"><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join('')}</div>
 <div class="ticker" aria-hidden="true"><div class="tk">${(()=>{const w=[...d.skills.flatMap(g=>g.items.map(i=>i.name)),'Reels','Motion Graphics','Figma','Flutter'];const r=w.map(x=>`<span>${esc(x)}</span>`).join('');return r+r})()}</div></div>
 <section id="about"><div class="wrap"><h2 class="h2 rv">// ABOUT <span>ME</span></h2><p class="sub rv">${esc(a.subtitle)}</p>
@@ -328,11 +344,11 @@ if(f.show)h+=`<h2 class="h2 rv">// FEATURED <span>PROJECT</span></h2><p class="s
 <div class="tags">${f.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div style="margin-top:16px">${likeBtn(f.title)}</div></div><img src="${esc(f.image)}" alt="${esc(f.title)}"></div>`;
 h+=`<h2 class="h2 rv" style="margin-top:${f.show?90:0}px">// MORE <span>WORK</span></h2><p class="sub rv">UI/UX case studies and Flutter builds.</p>
 <div class="filters rv" id="filters"><button class="on" data-f="all">ALL</button><button data-f="ux">UI/UX</button><button data-f="dev">FLUTTER</button></div>
-<div class="work" id="grid">${d.projects.map(w=>`<a class="card w rv" data-k="${w.category==='both'?'ux dev':esc(w.category)}" href="${esc(w.url)}"${ext(w.url)}><div class="thumb"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}"></div><div class="body"><div class="kind">${esc(w.kind)}</div><h4>${esc(w.title)}</h4><p>${esc(w.text)}</p><div class="likes"><span class="go" style="margin:0">${esc(w.linkText)}</span>${likeBtn(w.title)}</div></div></a>`).join('')}</div></div></section>
+<div class="work" id="grid">${d.projects.map((w,i)=>`<a class="card w rv" data-k="${w.category==='both'?'ux dev':esc(w.category)}" href="${esc(w.url)}"${ext(w.url)}><div class="thumb"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}"><span class="lvl">LVL ${String(i+1).padStart(2,"0")}</span><span class="play">▶ PRESS START</span></div><div class="xp"><i style="--w:${60+((i*17)%40)}%"></i></div><div class="body"><div class="kind">${esc(w.kind)}</div><h4>${esc(w.title)}</h4><p>${esc(w.text)}</p><div class="likes"><span class="go" style="margin:0">${esc(w.linkText)}</span>${likeBtn(w.title)}</div></div></a>`).join('')}</div></div></section>
 `;
 const V=d.videos;
 if(V&&V.show&&V.items&&V.items.length)h+=`<section id="videos"><div class="wrap"><h2 class="h2 rv">// ${esc(V.title||'VIDEO & MOTION').replace(/(\S+)$/,'<span>$1</span>')}</h2><p class="sub rv">${esc(V.subtitle||'')}</p>
-<div class="reels">${V.items.map(v=>`<div class="card rl rv"><div class="vid">${v.type==='image'?`<img loading="lazy" src="${esc(v.image)}" alt="${esc(v.title)}">`:`<video src="${esc(v.video)}" poster="${esc(v.poster||'')}" preload="none" playsinline controls muted loop onplay="this.closest('.rl').classList.add('on')"></video>`}</div><div class="body"><div class="kind">${esc(v.kind)}</div><h4>${esc(v.title)}</h4><p>${esc(v.text)}</p></div></div>`).join('')}</div></div></section>`;
+<div class="reels">${V.items.map((v,i)=>`<div class="card rl rv"><span class="stage">STAGE ${String(i+1).padStart(2,"0")}</span><div class="vid">${v.type==='image'?`<img loading="lazy" src="${esc(v.image)}" alt="${esc(v.title)}">`:`<video src="${esc(v.video)}" poster="${esc(v.poster||'')}" preload="none" playsinline controls muted loop onplay="this.closest('.rl').classList.add('on')"></video>`}</div><div class="body"><div class="kind">${esc(v.kind)}</div><h4>${esc(v.title)}</h4><p>${esc(v.text)}</p><div class="hp"><i></i></div></div></div>`).join('')}</div></div></section>`;
 h+=`<section id="experience"><div class="wrap"><h2 class="h2 rv">// EXPERIENCE <span>LOG</span></h2><p class="sub rv">Where I've designed and built things.</p>
 <div class="tl">${d.experience.map(e=>`<div class="ti rv"><div class="card"><div class="when">${esc(e.when)}</div><h4>${esc(e.title)}</h4><div class="at">${esc(e.at)}</div><p>${esc(e.text)}</p></div></div>`).join('')}</div></div></section>
 ${(d.resume&&d.resume.show!==false&&d.resume.items&&d.resume.items.length)?`<section id="cv"><div class="wrap"><h2 class="h2 rv">// ${esc(d.resume.title||'DOWNLOAD MY CV').replace(/(\S+)$/,'<span>$1</span>')}</h2><p class="sub rv">${esc(d.resume.subtitle||'')}</p>
