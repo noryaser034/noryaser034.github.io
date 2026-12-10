@@ -434,7 +434,7 @@
   "resume": {
     "show": true,
     "title": "DOWNLOAD MY CV",
-    "subtitle": "Three ATS-friendly CVs, one for each role. Download the PDF or Word file, or open the full folder on Google Drive.",
+    "subtitle": "Three ATS-friendly CVs, one for each role. Download the PDF, or open the full folder on Google Drive.",
     "driveUrl": "https://drive.google.com/drive/folders/1vzPqL9nmR9XpNSvv6KKRppetQGPdZo9U",
     "driveText": "ALL CVS ON GOOGLE DRIVE",
     "items": [
@@ -442,22 +442,19 @@
         "title": "UI/UX Designer",
         "kind": "FIGMA · RESEARCH · PROTOTYPING",
         "text": "User research, flows, wireframes and prototypes in Figma for mobile and web.",
-        "pdf": "cv/Nourhan_Yaser_Fathy_UI_UX_Designer_CV_ATS.pdf",
-        "docx": "cv/Nourhan_Yaser_Fathy_UI_UX_Designer_CV_ATS.docx"
+        "pdf": "cv/Nourhan_Yaser_Fathy_UI_UX_Designer_CV_ATS.pdf"
       },
       {
         "title": "Flutter Developer",
         "kind": "FLUTTER · FIREBASE · CUBIT",
         "text": "Cross-platform apps with Clean Architecture, REST APIs and Firebase, published on both stores.",
-        "pdf": "cv/Nourhan_Yaser_Fathy_Flutter_Developer_CV_ATS.pdf",
-        "docx": "cv/Nourhan_Yaser_Fathy_Flutter_Developer_CV_ATS.docx"
+        "pdf": "cv/Nourhan_Yaser_Fathy_Flutter_Developer_CV_ATS.pdf"
       },
       {
         "title": "Video Editor & Motion",
         "kind": "REELS · HOOKS · COVERS",
         "text": "Short-form 9:16 reels, motion graphics, sound design and cover templates.",
-        "pdf": "cv/Nourhan_Yaser_Fathy_Video_Editor_CV_ATS.pdf",
-        "docx": "cv/Nourhan_Yaser_Fathy_Video_Editor_CV_ATS.docx"
+        "pdf": "cv/Nourhan_Yaser_Fathy_Video_Editor_CV_ATS.pdf"
       }
     ]
   }
