@@ -89,8 +89,8 @@ main .hint{color:var(--muted);font-size:13px;margin-bottom:16px}
 
 <script>
 const OWNER='noryaser034',REPO='noryaser034.github.io',FILE='content.json',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-const SECTIONS={profile:['👤 البيانات الأساسية','اسمك والجملة اللي تحت الاسم والصورة والإيميل'],stats:['🔢 الأرقام','المربعات اللي فيها أرقام تحت الهيدر'],about:['💜 عني','الكلام اللي عنك والمعلومات السريعة'],services:['🛠 الخدمات','الحاجات اللي بتقدميها'],featured:['⭐ المشروع المميز','المشروع الكبير (ROSIVA)'],projects:['🗂 المشاريع','كل مشاريعك اللي في المعرض. تقدري تضيفي أو تمسحي أو ترتبي'],experience:['💼 الخبرات','الخبرات والتعليم بالترتيب'],skills:['📊 المهارات','المهارات ونسبة كل واحدة (من 0 لـ 100)'],contact:['✉ التواصل','الكلام اللي في آخر الموقع'],socials:['🔗 اللينكات','حساباتك على السوشيال ميديا والمنصات'],music:['🎵 الموسيقى','زرار الموسيقى في الموقع. سيبي "ملف الموسيقى" فاضي علشان تشتغل موسيقى الـ 8-bit الأصلية، أو ارفعي ملف بتاعك (mp3)']};
-const LABELS={firstName:'الاسم الأول',lastName:'اسم العائلة',openToWork:'إظهار علامة "متاحة للشغل"',openToWorkText:'نص علامة متاحة للشغل',roles:'الجمل اللي بتتكتب لوحدها',lead:'الجملة التعريفية (تقدري تستخدمي <b>كلمة</b> للتعريض)',avatar:'الصورة الشخصية',bubble:'الكلام اللي فوق الصورة',chip1:'الكلمة الأولى جنب الصورة',chip2:'الكلمة التانية جنب الصورة',email:'الإيميل',value:'الرقم',label:'الوصف',subtitle:'العنوان الفرعي',paragraphs:'الفقرات',facts:'المعلومات السريعة',icon:'الأيقونة',title:'العنوان',text:'الوصف',show:'إظهار القسم',points:'النقاط',buttons:'الزراير',url:'اللينك',tags:'التاجز',image:'الصورة',kind:'النوع (الكلمة الصغيرة فوق العنوان)',category:'التصنيف',linkText:'نص اللينك',when:'التاريخ',at:'المكان / الشركة',group:'اسم المجموعة',items:'المهارات',name:'الاسم',level:'النسبة %',handle:'اسم الحساب',audio:'ملف الموسيقى (فاضي = موسيقى 8-bit الأصلية)',volume:'مستوى الصوت % (0 – 100)',autoplay:'تشتغل تلقائي أول ما الموقع يفتح'};
+const SECTIONS={profile:['👤 البيانات الأساسية','اسمك والجملة اللي تحت الاسم والصورة والإيميل'],stats:['🔢 الأرقام','المربعات اللي فيها أرقام تحت الهيدر'],about:['💜 عني','الكلام اللي عنك والمعلومات السريعة'],services:['🛠 الخدمات','الحاجات اللي بتقدميها'],featured:['⭐ المشروع المميز','المشروع الكبير (ROSIVA)'],resume:['📄 الـ CVs','ملفات الـ CV اللي بتظهر للعميل للتحميل + لينك جوجل درايف. تقدري ترفعي ملف PDF أو Word جديد لأي CV'],videos:['🎬 الفيديوهات والموشن','قسم الفيديوهات في الموقع. اضغطي + إضافة جديد، اختاري النوع (فيديو أو صورة)، ارفعي الملف وصورة الغلاف، وبعدين حفظ ونشر'],projects:['🗂 المشاريع','كل مشاريعك اللي في المعرض. تقدري تضيفي أو تمسحي أو ترتبي'],experience:['💼 الخبرات','الخبرات والتعليم بالترتيب'],skills:['📊 المهارات','المهارات ونسبة كل واحدة (من 0 لـ 100)'],contact:['✉ التواصل','الكلام اللي في آخر الموقع'],socials:['🔗 اللينكات','حساباتك على السوشيال ميديا والمنصات'],music:['🎵 الموسيقى','زرار الموسيقى في الموقع. سيبي "ملف الموسيقى" فاضي علشان تشتغل موسيقى الـ 8-bit الأصلية، أو ارفعي ملف بتاعك (mp3)']};
+const LABELS={firstName:'الاسم الأول',lastName:'اسم العائلة',openToWork:'إظهار علامة "متاحة للشغل"',openToWorkText:'نص علامة متاحة للشغل',roles:'الجمل اللي بتتكتب لوحدها',lead:'الجملة التعريفية (تقدري تستخدمي <b>كلمة</b> للتعريض)',avatar:'الصورة الشخصية',bubble:'الكلام اللي فوق الصورة',chip1:'الكلمة الأولى جنب الصورة',chip2:'الكلمة التانية جنب الصورة',email:'الإيميل',value:'الرقم',label:'الوصف',subtitle:'العنوان الفرعي',paragraphs:'الفقرات',facts:'المعلومات السريعة',icon:'الأيقونة',title:'العنوان',text:'الوصف',show:'إظهار القسم',points:'النقاط',buttons:'الزراير',url:'اللينك',tags:'التاجز',image:'الصورة',kind:'النوع (الكلمة الصغيرة فوق العنوان)',category:'التصنيف',linkText:'نص اللينك',when:'التاريخ',at:'المكان / الشركة',group:'اسم المجموعة',items:'المهارات',name:'الاسم',level:'النسبة %',handle:'اسم الحساب',audio:'ملف الموسيقى (فاضي = موسيقى 8-bit الأصلية)',volume:'مستوى الصوت % (0 – 100)',autoplay:'تشتغل تلقائي أول ما الموقع يفتح',type:'النوع',pdf:'ملف PDF (الأفضل للإرسال)',docx:'ملف Word (DOCX)',driveUrl:'لينك فولدر جوجل درايف',driveText:'الكلام اللي على زرار الدرايف',video:'ملف الفيديو (mp4، يفضل 9:16 وأقل من 25 ميجا. فاضي = صورة بس)',poster:'صورة الغلاف'};
 const SOCIAL_ICONS=['linkedin','behance','github','facebook','instagram','whatsapp','x','dribbble','upwork','mostaql','wellfound','wuzzuf','email','website'];
 const LONG=new Set(['lead','text','paragraphs']);
 let OPEN=null,TOKEN='',SHA='',DATA=null,TAB='profile',DIRTY=false;
@@ -100,7 +100,7 @@ function toast(m,err){const t=$('toast');t.textContent=m;t.className='toast'+(er
 const b64e=s=>btoa(unescape(encodeURIComponent(s)));
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
 async function gh(path,opt={}){const r=await fetch(API+path+(opt.method?'':'?ref=main&t='+Date.now()),{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error((r.status===401?'المفتاح غلط أو انتهى':r.status===403?(opt.method?'المفتاح صلاحيته قراءة بس: عدّلي Contents لـ Read and write':'المفتاح مالوش صلاحية على الموقع'):r.status===404?'المفتاح مالوش صلاحية على الموقع':'خطأ')+' ('+r.status+') '+(e.message||''))}return r.json()}
-async function load(){const j=await gh(FILE);SHA=j.sha;DATA=JSON.parse(b64d(j.content));if(!DATA.music)DATA.music={show:true,label:'8-BIT VIBES',audio:'',volume:35};if(DATA.music.autoplay===undefined)DATA.music.autoplay=true;}
+async function load(){const j=await gh(FILE);SHA=j.sha;DATA=JSON.parse(b64d(j.content));if(!DATA.resume)DATA.resume={show:true,title:'DOWNLOAD MY CV',subtitle:'',driveUrl:'',driveText:'ALL CVS ON GOOGLE DRIVE',items:[]};if(!DATA.videos)DATA.videos={show:true,title:'VIDEO & MOTION',subtitle:'',items:[]};if(!DATA.music)DATA.music={show:true,label:'8-BIT VIBES',audio:'',volume:35};if(DATA.music.autoplay===undefined)DATA.music.autoplay=true;}
 async function login(){$('lerr').textContent='';$('go').disabled=true;TOKEN=$('tok').value.trim()||TOKEN;try{await load();if($('rem').checked)store.set('ny_tok',TOKEN);$('login').style.display='none';$('app').style.display='block';drawTabs();draw();}catch(e){$('lerr').textContent=e.message;store.del('ny_tok')}$('go').disabled=false}
 $('go').onclick=login;$('tok').onkeydown=e=>{if(e.key==='Enter')login()};
 $('out').onclick=()=>{store.del('ny_tok');location.reload()};
@@ -115,10 +115,11 @@ function field(parent,obj,key,top){
   if(Array.isArray(v))return arrayField(parent,obj,key,top);
   if(v&&typeof v==='object'){for(const k in v)field(parent,v,k);return}
   const wrap=document.createElement('div');
-  if(key==='image'||key==='avatar'||key==='audio')return imageField(wrap,parent,obj,key);
-  if(!top){const l=document.createElement('label');l.className='k';l.textContent=(TAB==='music'&&key==='label')?'الكلام اللي على الزرار':(LABELS[key]||key);wrap.appendChild(l)}
+  if(key==='image'||key==='avatar'||key==='audio'||key==='video'||key==='poster'||key==='pdf'||key==='docx')return imageField(wrap,parent,obj,key);
+  if(!top){const l=document.createElement('label');l.className='k';l.textContent=(TAB==='videos'&&key==='items')?'العناصر (الفيديوهات)':(TAB==='resume'&&key==='items')?'الـ CVs':(TAB==='music'&&key==='label')?'الكلام اللي على الزرار':(LABELS[key]||key);wrap.appendChild(l)}
   let inp;
   if(typeof v==='boolean'){inp=document.createElement('input');inp.type='checkbox';inp.checked=v;inp.style.width='auto';inp.onchange=()=>{obj[key]=inp.checked;mark()}}
+  else if(key==='type'){inp=sel(['video','image'],{video:'فيديو',image:'صورة بس'},v,x=>{obj[key]=x;['video','poster','image'].forEach(k=>{if(obj[k]===undefined)obj[k]=''});OPEN=obj;draw()})}
   else if(key==='category'){inp=sel(['ux','dev','both'],{ux:'UI/UX',dev:'Flutter',both:'الاتنين'},v,x=>obj[key]=x)}
   else if(key==='icon'&&SOCIAL_ICONS.includes(v)||(key==='icon'&&obj.url!==undefined)){inp=sel(SOCIAL_ICONS,{},v,x=>obj[key]=x)}
   else if(typeof v==='number'||key==='level'){inp=document.createElement('input');inp.type='number';inp.min=0;inp.max=100;inp.value=v;inp.oninput=()=>{obj[key]=+inp.value;mark()}}
@@ -129,22 +130,22 @@ function sel(opts,names,v,set){const s=document.createElement('select');opts.for
 function imageField(wrap,parent,obj,key){
   const l=document.createElement('label');l.className='k';l.textContent=LABELS[key]||key;wrap.appendChild(l);
   const row=document.createElement('div');row.className='img';
-  const isA=key==='audio';const im=document.createElement(isA?'audio':'img');if(isA){im.controls=true;im.style.height='36px';im.style.maxWidth='240px'}im.onerror=()=>im.style.visibility='hidden';im.onload=()=>im.style.visibility='';im.src=obj[key]||'';
-  const inp=document.createElement('input');inp.value=obj[key]||'';inp.dir='ltr';inp.placeholder=isA?'فاضي = موسيقى 8-bit':'لينك الصورة أو ارفعي صورة';inp.oninput=()=>{obj[key]=inp.value;im.src=inp.value;mark()};
-  const up=document.createElement('button');up.className='btn ghost sm';up.textContent=isA?'⬆ رفع ملف':'⬆ رفع صورة';
-  const f=document.createElement('input');f.type='file';f.accept=isA?'audio/*':'image/*';f.style.display='none';
+  const isD=key==='pdf'||key==='docx';const isV=key==='video';const isA=key==='audio'||isV||isD;const im=document.createElement(key==='audio'?'audio':isV?'video':isD?'span':'img');if(isD){im.textContent='📄';im.style.fontSize='28px'}if(key==='audio'){im.controls=true;im.style.height='36px';im.style.maxWidth='240px'}if(isV){im.muted=true;im.preload='metadata';im.style.cssText='width:48px;height:64px;object-fit:cover;border:2px solid var(--bg2)'}if(!isD){im.onerror=()=>im.style.visibility='hidden';im.onload=()=>im.style.visibility='';im.src=obj[key]||''}
+  const inp=document.createElement('input');inp.value=obj[key]||'';inp.dir='ltr';inp.placeholder=isD?'مسار الملف أو ارفعي ملف':isV?'مسار الفيديو أو ارفعي فيديو':key==='audio'?'فاضي = موسيقى 8-bit':'لينك الصورة أو ارفعي صورة';inp.oninput=()=>{obj[key]=inp.value;if(!isD)im.src=inp.value;mark()};
+  const up=document.createElement('button');up.className='btn ghost sm';up.textContent=isV?'⬆ رفع فيديو':isA?'⬆ رفع ملف':'⬆ رفع صورة';
+  const f=document.createElement('input');f.type='file';f.accept=isD?'.pdf,.docx,.doc':isV?'video/*':isA?'audio/*':'image/*';f.style.display='none';
   up.onclick=()=>f.click();
-  f.onchange=async()=>{const file=f.files[0];if(!file)return;if(file.size>(isA?9e6:5e6))return toast(isA?'الملف أكبر من 9 ميجا، اختاري ملف أصغر':'الصورة أكبر من 5 ميجا، صغّريها الأول',1);up.disabled=true;up.textContent='جاري الرفع...';
+  f.onchange=async()=>{const file=f.files[0];if(!file)return;if(file.size>(isV?25e6:isD?5e6:isA?9e6:5e6))return toast(isV?'الفيديو أكبر من 25 ميجا، صغّريه الأول (مثلاً من CapCut اختاري جودة 720p)':isA?'الملف أكبر من 9 ميجا، اختاري ملف أصغر':'الصورة أكبر من 5 ميجا، صغّريها الأول',1);up.disabled=true;up.textContent='جاري الرفع...';
     try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});
-      const name=(isA?'music/':'images/')+Date.now()+'-'+file.name.toLowerCase().replace(/[^a-z0-9.\-]/g,'-');
+      const name=(isV?'videos/':isD?'cv/':key==='audio'?'music/':'images/')+Date.now()+'-'+file.name.toLowerCase().replace(/[^a-z0-9.\-]/g,'-');
       await gh(name,{method:'PUT',body:JSON.stringify({message:'Upload image '+file.name,content:b64,branch:'main'})});
-      obj[key]=name;inp.value=name;im.src=URL.createObjectURL(file);mark();toast(isA?'✓ الملف اترفع. اضغطي "حفظ ونشر"':'✓ الصورة اترفعت. اضغطي "حفظ ونشر" علشان تظهر في الموقع')}
-    catch(e){toast(e.message,1)}up.disabled=false;up.textContent=isA?'⬆ رفع ملف':'⬆ رفع صورة';f.value=''};
+      obj[key]=name;inp.value=name;if(!isD)im.src=URL.createObjectURL(file);mark();toast(isA?'✓ الملف اترفع. اضغطي "حفظ ونشر" علشان يظهر':'✓ الصورة اترفعت. اضغطي "حفظ ونشر" علشان تظهر في الموقع')}
+    catch(e){toast(e.message,1)}up.disabled=false;up.textContent=isV?'⬆ رفع فيديو':isA?'⬆ رفع ملف':'⬆ رفع صورة';f.value=''};
   row.append(im,inp,up,f);wrap.appendChild(row);parent.appendChild(wrap);
 }
 function arrayField(parent,obj,key,top){
   const arr=obj[key];const wrap=document.createElement('div');
-  if(!top){const l=document.createElement('label');l.className='k';l.textContent=LABELS[key]||key;wrap.appendChild(l)}
+  if(!top){const l=document.createElement('label');l.className='k';l.textContent=(TAB==='videos'&&key==='items')?'الفيديوهات والصور (اضغطي على أي واحد علشان تفتحيه)':(TAB==='resume'&&key==='items')?'الـ CVs (اضغطي على أي واحد علشان تفتحيه)':(LABELS[key]||key);wrap.appendChild(l)}
   const list=document.createElement('div');list.className=top?'':'arr';wrap.appendChild(list);
   const redraw=()=>{list.innerHTML='';arr.forEach((it,i)=>{
     const box=document.createElement('div');box.className=typeof it==='object'?'box':'';
@@ -154,11 +155,11 @@ function arrayField(parent,obj,key,top){
     if(typeof it!=='object'){const inp=document.createElement(String(it).length>70||key==='paragraphs'?'textarea':'input');inp.value=it;inp.dir='auto';inp.oninput=()=>{arr[i]=inp.value;mark()};bar.appendChild(inp)}else bar.appendChild(t);
     bar.append(mk('▲',()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];mark();redraw()}}),mk('▼',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];mark();redraw()}}),mk('🗑',()=>{if(confirm('متأكدة إنك عايزة تمسحي ده؟')){arr.splice(i,1);mark();redraw()}},'danger'));
     box.appendChild(bar);
-    if(typeof it==='object'){const body=document.createElement('div');const closed=arr.length>3&&OPEN!==it;body.style.display=closed?'none':'';t.style.cursor='pointer';t.textContent=(closed?'▸ ':'▾ ')+t.textContent;t.onclick=()=>{const c=body.style.display==='none';body.style.display=c?'':'none';t.textContent=(c?'▾ ':'▸ ')+itemTitle(it,i)};for(const k in it)field(body,it,k);box.appendChild(body)}
+    if(typeof it==='object'){const body=document.createElement('div');const closed=arr.length>3&&OPEN!==it;body.style.display=closed?'none':'';t.style.cursor='pointer';t.textContent=(closed?'▸ ':'▾ ')+t.textContent;t.onclick=()=>{const c=body.style.display==='none';body.style.display=c?'':'none';t.textContent=(c?'▾ ':'▸ ')+itemTitle(it,i)};for(const k in it){if(it.type==='image'&&(k==='video'||k==='poster'))continue;if(it.type==='video'&&k==='image')continue;field(body,it,k)}box.appendChild(body)}
     list.appendChild(box)});};
   redraw();
   const add=document.createElement('button');add.className='btn sm add';add.textContent='+ إضافة جديد';
-  add.onclick=()=>{const tpl=arr.length?blank(arr[0]):'';if(key==='projects')Object.assign(tpl,{category:'ux',linkText:'View case study →'});if(key==='socials')tpl.icon='website';if(tpl&&typeof tpl==='object'&&'level' in tpl)tpl.level=70;OPEN=tpl;(key==='projects'||key==='experience')?arr.unshift(tpl):arr.push(tpl);mark();redraw();((key==='projects'||key==='experience')?list.firstChild:list.lastChild).scrollIntoView({behavior:'smooth',block:'center'});toast('✓ اتضاف. املي البيانات وبعدين اضغطي حفظ')};
+  add.onclick=()=>{const tpl=arr.length?blank(arr[0]):'';if(key==='items'&&TAB==='resume')Object.assign(tpl,{kind:'ROLE · SKILLS',pdf:'',docx:''});if(key==='items'&&TAB==='videos')Object.assign(tpl,{type:'video',kind:'REEL · MOTION GRAPHICS',video:'',poster:'',image:''});if(key==='projects')Object.assign(tpl,{category:'ux',linkText:'View case study →'});if(key==='socials')tpl.icon='website';if(tpl&&typeof tpl==='object'&&'level' in tpl)tpl.level=70;OPEN=tpl;(key==='projects'||key==='experience'||key==='items')?arr.unshift(tpl):arr.push(tpl);mark();redraw();((key==='projects'||key==='experience'||key==='items')?list.firstChild:list.lastChild).scrollIntoView({behavior:'smooth',block:'center'});toast('✓ اتضاف. املي البيانات وبعدين اضغطي حفظ')};
   wrap.appendChild(add);parent.appendChild(wrap);
 }
 $('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent='جاري الحفظ...';

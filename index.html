@@ -101,6 +101,56 @@ section{padding:90px 0}
 .w .go{margin-top:14px;font-size:13px;color:var(--pink);font-weight:700}
 .w.hide{display:none}
 #app{transition:opacity .4s}#app.loading{opacity:0}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.rl{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.rl .vid{aspect-ratio:9/16;background:var(--bg2);position:relative;overflow:hidden}
+.rl video,.rl .vid img{width:100%;height:100%;object-fit:cover;display:block}
+.rl .play{position:absolute;inset:auto 12px 12px auto;font-family:'Press Start 2P';font-size:8px;background:rgba(26,16,51,.85);color:var(--pink);padding:8px 10px;border:2px solid var(--pink);pointer-events:none}
+.rl.on .play{display:none}
+.rl .body{padding:16px 18px 20px;flex:1}
+.rl .kind{font-family:'Press Start 2P';font-size:8px;color:var(--cyan);margin-bottom:10px;line-height:1.6}
+.rl h4{font-size:17px;color:#fff;margin-bottom:6px}
+.rl p{color:var(--muted);font-size:14px}
+@media(max-width:900px){.reels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.reels{grid-template-columns:1fr}}
+
+/* ---- motion & polish ---- */
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));z-index:100;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,143,209,.16),rgba(182,140,255,.08) 40%,transparent 70%);opacity:0;transition:opacity .4s}
+.ticker{overflow:hidden;border-block:2px solid var(--bg2);background:rgba(35,20,69,.55);margin-top:60px;padding:14px 0;white-space:nowrap}
+.tk{display:inline-flex;gap:0;animation:tick 38s linear infinite}
+.ticker:hover .tk{animation-play-state:paused}
+.tk span{font-family:'Press Start 2P';font-size:10px;color:var(--muted);padding:0 26px;position:relative}
+.tk span::after{content:'✦';position:absolute;right:-6px;color:var(--pink)}
+.tk span:nth-child(3n){color:var(--cyan)}.tk span:nth-child(3n+1){color:var(--lav)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.h2{position:relative;display:inline-block}
+.h2.rv{clip-path:inset(0 100% 0 0);transition:clip-path .9s steps(14),opacity .8s ease,transform .8s ease}
+.h2.rv.show{clip-path:inset(0 0 0 0)}
+h1 .p{display:inline-block;animation:glitch 6s infinite}
+@keyframes glitch{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translate(-3px,1px);text-shadow:3px 0 var(--cyan),-3px 0 var(--purple)}95%{transform:translate(3px,-1px);text-shadow:-3px 0 var(--cyan),3px 0 var(--purple)}97%{transform:none;text-shadow:none}}
+.card{will-change:transform}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,border-color .25s,box-shadow .25s}
+.rv.show.tilt:hover{transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
+.grid3 .rv:nth-child(2),.work .rv:nth-child(3n+2),.reels .rv:nth-child(2),.stats .rv:nth-child(2),.skills .rv:nth-child(2){transition-delay:.12s}
+.grid3 .rv:nth-child(3),.work .rv:nth-child(3n),.reels .rv:nth-child(3),.stats .rv:nth-child(3),.skills .rv:nth-child(3){transition-delay:.24s}
+.reels .rv:nth-child(4),.stats .rv:nth-child(4){transition-delay:.36s}
+.rl .vid:has(video)::after{content:'▶ HOVER TO PREVIEW';position:absolute;left:10px;bottom:10px;font-family:'Press Start 2P';font-size:7px;color:var(--cyan);background:rgba(26,16,51,.8);padding:6px 8px;opacity:.9;pointer-events:none;transition:opacity .3s}
+.rl.on .vid:has(video)::after,.rl .vid:hover:has(video)::after{opacity:0}
+.cv h3{font-family:'Press Start 2P';font-size:11px;color:var(--cyan);margin-bottom:10px;line-height:1.7}
+.cv .ic{font-size:30px;margin-bottom:12px}
+.cv .kind{font-family:'Press Start 2P';font-size:8px;color:var(--gold);margin-bottom:12px}
+.cv p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.cv .cta .btn{padding:11px 14px}
+#top-btn{position:fixed;right:18px;bottom:18px;z-index:60;width:44px;height:44px;border:2px solid var(--pink);background:var(--card);color:var(--pink);font-family:'Press Start 2P';font-size:12px;cursor:pointer;box-shadow:4px 4px 0 var(--purple);opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}
+#top-btn.on{opacity:1;transform:none;pointer-events:auto}
+.avatar .frame{will-change:transform}
+@media(max-width:900px){#glow{display:none}.cvs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}.h2.rv{clip-path:none}h1 .p{animation:none}#glow{display:none}}
+.rv.tilt.show{transition:transform .15s ease-out,opacity .8s ease,border-color .25s,box-shadow .25s}
 /* timeline */
 .tl{position:relative;padding-left:34px}
 .tl::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:4px;background:repeating-linear-gradient(var(--purple) 0 8px,transparent 8px 14px)}
@@ -166,11 +216,11 @@ footer{border-top:2px solid var(--bg2);padding:26px 0;text-align:center;color:va
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
+<canvas id="stars"></canvas><div id="prog"></div><div id="glow"></div><button id="top-btn" aria-label="Back to top">▲</button>
 <nav><div class="wrap">
   <a href="#top" class="logo px">&lt;NY<span>/</span>&gt;</a>
   <div class="links" id="links">
-    <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#work">Work</a><a href="#videos">Videos</a><a href="#experience">Experience</a><a href="#cv">CV</a><a href="#contact">Contact</a>
   </div>
   <button class="burger" id="burger" aria-label="Menu">MENU</button>
 </div></nav>
@@ -258,13 +308,16 @@ let h=`<header class="wrap hero" id="top"><div>
 ${p.openToWork?`<div class="tag px"><i></i>${esc(p.openToWorkText)}</div>`:''}
 <h1>Hi, I'm<br><span class="p">${esc(p.firstName)}</span> ${esc(p.lastName)}</h1>
 <div class="typed" id="typed"></div><p class="lead">${p.lead}</p>
-<div class="cta"><a class="btn" href="#work">▶ VIEW MY WORK</a><a class="btn ghost" href="#contact">✉ HIRE ME</a></div><div class="views">👁 <b id="vc">…</b> PROFILE VIEWS</div></div>
+<div class="cta"><a class="btn" href="#work">▶ VIEW MY WORK</a><a class="btn ghost" href="#cv">⬇ DOWNLOAD CV</a><a class="btn ghost" href="#contact">✉ HIRE ME</a></div><div class="views">👁 <b id="vc">…</b> PROFILE VIEWS</div></div>
 <div class="avatar"><div class="bubble">${esc(p.bubble)}</div><div class="frame"><img src="${esc(p.avatar)}" alt="${esc(p.firstName)} ${esc(p.lastName)}"></div>
 <div class="chip c1">${esc(p.chip1)}</div><div class="chip c2">${esc(p.chip2)}</div></div></header>
 <div class="wrap stats">${d.stats.map(s=>`<div class="card stat rv"><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join('')}</div>
+<div class="ticker" aria-hidden="true"><div class="tk">${(()=>{const w=[...d.skills.flatMap(g=>g.items.map(i=>i.name)),'Reels','Motion Graphics','Figma','Flutter'];const r=w.map(x=>`<span>${esc(x)}</span>`).join('');return r+r})()}</div></div>
 <section id="about"><div class="wrap"><h2 class="h2 rv">// ABOUT <span>ME</span></h2><p class="sub rv">${esc(a.subtitle)}</p>
 <div class="about"><div class="rv">${a.paragraphs.map(x=>`<p>${x}</p>`).join('')}</div>
 <div class="facts rv">${a.facts.map(x=>`<div class="card fact"><span class="ic">${esc(x.icon)}</span><div><b>${esc(x.title)}</b><br><small>${esc(x.text)}</small></div></div>`).join('')}</div></div></div></section>
+<section id="skills"><div class="wrap"><h2 class="h2 rv">// SKILL <span>TREE</span></h2><p class="sub rv">The tools I use every day.</p>
+<div class="skills">${d.skills.map(g=>`<div class="card sk rv"><h4>${esc(g.group)}</h4>${g.items.map(s=>`<div class="bar"><div><span>${esc(s.name)}</span></div><i style="--w:${+s.level||0}%"></i></div>`).join('')}</div>`).join('')}</div></div></section>
 <section id="services"><div class="wrap"><h2 class="h2 rv">// WHAT I <span>DO</span></h2><p class="sub rv">From the idea to the store listing.</p>
 <div class="grid3">${d.services.map(s=>`<div class="card svc rv"><div class="ic">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section>
 <section id="work"><div class="wrap">`;
@@ -276,10 +329,15 @@ if(f.show)h+=`<h2 class="h2 rv">// FEATURED <span>PROJECT</span></h2><p class="s
 h+=`<h2 class="h2 rv" style="margin-top:${f.show?90:0}px">// MORE <span>WORK</span></h2><p class="sub rv">UI/UX case studies and Flutter builds.</p>
 <div class="filters rv" id="filters"><button class="on" data-f="all">ALL</button><button data-f="ux">UI/UX</button><button data-f="dev">FLUTTER</button></div>
 <div class="work" id="grid">${d.projects.map(w=>`<a class="card w rv" data-k="${w.category==='both'?'ux dev':esc(w.category)}" href="${esc(w.url)}"${ext(w.url)}><div class="thumb"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}"></div><div class="body"><div class="kind">${esc(w.kind)}</div><h4>${esc(w.title)}</h4><p>${esc(w.text)}</p><div class="likes"><span class="go" style="margin:0">${esc(w.linkText)}</span>${likeBtn(w.title)}</div></div></a>`).join('')}</div></div></section>
-<section id="experience"><div class="wrap"><h2 class="h2 rv">// EXPERIENCE <span>LOG</span></h2><p class="sub rv">Where I've designed and built things.</p>
+`;
+const V=d.videos;
+if(V&&V.show&&V.items&&V.items.length)h+=`<section id="videos"><div class="wrap"><h2 class="h2 rv">// ${esc(V.title||'VIDEO & MOTION').replace(/(\S+)$/,'<span>$1</span>')}</h2><p class="sub rv">${esc(V.subtitle||'')}</p>
+<div class="reels">${V.items.map(v=>`<div class="card rl rv"><div class="vid">${v.type==='image'?`<img loading="lazy" src="${esc(v.image)}" alt="${esc(v.title)}">`:`<video src="${esc(v.video)}" poster="${esc(v.poster||'')}" preload="none" playsinline controls muted loop onplay="this.closest('.rl').classList.add('on')"></video>`}</div><div class="body"><div class="kind">${esc(v.kind)}</div><h4>${esc(v.title)}</h4><p>${esc(v.text)}</p></div></div>`).join('')}</div></div></section>`;
+h+=`<section id="experience"><div class="wrap"><h2 class="h2 rv">// EXPERIENCE <span>LOG</span></h2><p class="sub rv">Where I've designed and built things.</p>
 <div class="tl">${d.experience.map(e=>`<div class="ti rv"><div class="card"><div class="when">${esc(e.when)}</div><h4>${esc(e.title)}</h4><div class="at">${esc(e.at)}</div><p>${esc(e.text)}</p></div></div>`).join('')}</div></div></section>
-<section id="skills"><div class="wrap"><h2 class="h2 rv">// SKILL <span>TREE</span></h2><p class="sub rv">The tools I use every day.</p>
-<div class="skills">${d.skills.map(g=>`<div class="card sk rv"><h4>${esc(g.group)}</h4>${g.items.map(s=>`<div class="bar"><div><span>${esc(s.name)}</span></div><i style="--w:${+s.level||0}%"></i></div>`).join('')}</div>`).join('')}</div></div></section>
+${(d.resume&&d.resume.show!==false&&d.resume.items&&d.resume.items.length)?`<section id="cv"><div class="wrap"><h2 class="h2 rv">// ${esc(d.resume.title||'DOWNLOAD MY CV').replace(/(\S+)$/,'<span>$1</span>')}</h2><p class="sub rv">${esc(d.resume.subtitle||'')}</p>
+<div class="grid3 cvs">${d.resume.items.map(c=>`<div class="card cv rv"><div class="ic">📄</div><h3>${esc(c.title)}</h3><div class="kind">${esc(c.kind||'')}</div><p>${esc(c.text||'')}</p><div class="cta">${c.pdf?`<a class="btn" href="${esc(c.pdf)}" download>⬇ PDF</a>`:''}${c.docx?`<a class="btn ghost" href="${esc(c.docx)}" download>⬇ DOCX</a>`:''}</div></div>`).join('')}</div>
+${d.resume.driveUrl?`<div class="cta rv" style="justify-content:center;margin-top:30px"><a class="btn" href="${esc(d.resume.driveUrl)}" target="_blank" rel="noopener">☁ ${esc(d.resume.driveText||'ALL CVS ON GOOGLE DRIVE')}</a></div>`:''}</div></section>`:''}
 <section id="contact" class="contact"><div class="wrap"><h2 class="h2 rv">// LET'S <span>TALK</span></h2>
 <p class="big rv">${d.contact.title}</p><p class="sub rv" style="margin:0 auto">${esc(d.contact.text)}</p>
 <div class="cta rv" style="justify-content:center;margin-top:28px"><a class="btn" href="mailto:${esc(p.email)}">✉ ${esc(p.email)}</a></div>
@@ -294,6 +352,20 @@ Music.init(d.music);
 function start(L){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.card').forEach(c=>c.classList.add('tilt'));
+if(!still&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*8)+'deg');c.style.setProperty('--rx',(-y*8)+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
+ const g=document.getElementById('glow');addEventListener('pointermove',e=>{g.style.opacity=1;g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+ const av=document.querySelector('.avatar .frame');if(av)addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*14;av.style.translate=`${x}px ${y}px`},{passive:true});
+ document.querySelectorAll('.rl .vid video').forEach(v=>{const c=v.closest('.rl');c.addEventListener('mouseenter',()=>{if(v.paused){v.muted=true;v.play().catch(()=>{})}});c.addEventListener('mouseleave',()=>{if(!c.classList.contains('on')||v.muted){v.pause();v.currentTime=0}})});
+}
+const pg=document.getElementById('prog'),tb=document.getElementById('top-btn');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${m>0?scrollY/m:0})`;tb.classList.toggle('on',scrollY>700)},{passive:true});
+tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const ci=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ci.unobserve(e.target);const b=e.target,t=b.textContent,n=parseInt(t);if(isNaN(n)||still)return;const suf=t.replace(/^\d+/,'');let k=0;const st=Math.max(1,Math.ceil(n/20));const iv=setInterval(()=>{k=Math.min(n,k+st);b.textContent=k+suf;if(k>=n)clearInterval(iv)},45)}),{threshold:.6});
+document.querySelectorAll('.stat b').forEach(b=>ci.observe(b));
+
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#grid .w').forEach(w=>w.classList.toggle('hide',f!=='all'&&!w.dataset.k.includes(f)))});
 const el=document.getElementById('typed');let i=0,j=0,d=false;if(!L||!L.length)return;
 (function t(){const w=L[i];el.textContent=w.slice(0,j);if(!d&&j<w.length)j++;else if(d&&j>0)j--;else if(!d){d=true;return setTimeout(t,1600)}else{d=false;i=(i+1)%L.length}setTimeout(t,d?35:75)})();
